@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LexiBook — B1 Reading Vocabulary (The Hunger Games)</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --surface: #ffffff;
+    --surface-alt: #faf8f4;
+    --ink: #1e1d1a;
+    --muted: #66625a;
+    --accent: #8c2d19;
+    --accent-soft: #f7e9e5;
+    --sage: #2d5a43;
+    --sage-soft: #e6f0ea;
+    --gold: #8a5a14;
+    --gold-soft: #fbf2e1;
+    --border: #e3dfd5;
+    --radius: 12px;
+    --shadow: 0 2px 10px rgba(30, 29, 26, 0.05);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.04);
+  }
+
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 1.45rem;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+  }
+
+  .brand span {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .top-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  button, select, input[type="search"] {
+    font-family: inherit;
+    font-size: 0.9rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  button:hover {
+    background: var(--surface-alt);
+    border-color: #cbc5b8;
+  }
+
+  button.primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+
+  button.primary:hover {
+    background: #732312;
+  }
+
+  button.active {
+    background: var(--sage);
+    color: #fff;
+    border-color: var(--sage);
+  }
+
+  main {
+    max-width: 1120px;
+    margin: 24px auto;
+    padding: 0 24px 64px;
+  }
+
+  .controls {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    align-items: center;
+    box-shadow: var(--shadow);
+  }
+
+  input[type="search"] {
+    width: 100%;
+    cursor: text;
+  }
+
+  .stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+    font-size: 0.88rem;
+    color: var(--muted);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .word {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: flex-end;
+  }
+
+  .badge {
+    font-size: 0.75rem;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  .badge-ch {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .badge-pos {
+    background: var(--gold-soft);
+    color: var(--gold);
+  }
+
+  .badge-mastered {
+    background: var(--sage-soft);
+    color: var(--sage);
+  }
+
+  .meaning {
+    margin: 0;
+    font-size: 0.96rem;
+    color: var(--ink);
+  }
+
+  .spanish {
+    margin: 6px 0 0;
+    font-size: 0.92rem;
+    color: var(--sage);
+    font-weight: 600;
+  }
+
+  .badge-extra {
+    background: #ececec;
+    color: #555;
+  }
+
+  .quote-box {
+    background: var(--surface-alt);
+    border-left: 3px solid var(--accent);
+    padding: 10px 12px;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.88rem;
+  }
+
+  .quote-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    font-weight: 700;
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .practice-box {
+    background: #f4f7f5;
+    border-left: 3px solid var(--sage);
+    padding: 10px 12px;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.88rem;
+  }
+
+  .practice-box .quote-label {
+    color: var(--sage);
+  }
+
+  .hidden-text {
+    filter: blur(6px);
+    user-select: none;
+    transition: filter 0.2s ease;
+  }
+
+  .hidden-text.revealed {
+    filter: none;
+    user-select: auto;
+  }
+
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+
+  .flashcard-wrap {
+    max-width: 680px;
+    margin: 12px auto;
+  }
+
+  .flashcard {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+  }
+
+  .flashcard-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    gap: 10px;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 50;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal {
+    background: var(--surface);
+    border-radius: var(--radius);
+    max-width: 640px;
+    width: 100%;
+    padding: 22px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+    max-height: 88vh;
+    overflow-y: auto;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 150px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.82rem;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin: 10px 0;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>LexiBook</h1>
+      <span>The Hunger Games · B1 Reading Vocabulary (Ch. 1–27)</span>
+    </div>
+    <div class="top-actions">
+      <button id="modeListBtn" class="active" onclick="setMode('list')">List View</button>
+      <button id="modeFlashBtn" onclick="setMode('flashcards')">Flashcards</button>
+      <button onclick="toggleHideMeanings()" id="hideMeaningsBtn">Hide Meanings</button>
+      <button onclick="openBackupModal()">Backup / Data</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="controls">
+    <input type="search" id="searchInput" placeholder="Search word, meaning, or quote..." oninput="render()">
+    <select id="chapterFilter" onchange="render()">
+      <option value="ALL">All Chapters (Ch. 1–27)</option>
+    </select>
+    <select id="posFilter" onchange="render()">
+      <option value="ALL">All Types</option>
+      <option value="Noun">Noun</option>
+      <option value="Verb">Verb</option>
+      <option value="Adjective">Adjective</option>
+      <option value="Adverb">Adverb</option>
+      <option value="Phrasal verb">Phrasal verb</option>
+      <option value="Idiom">Idiom</option>
+    </select>
+    <select id="statusFilter" onchange="render()">
+      <option value="ALL">All Progress</option>
+      <option value="UNMASTERED">To Practice</option>
+      <option value="MASTERED">Mastered</option>
+    </select>
+  </section>
+
+  <div class="stats-bar">
+    <div id="statsText"></div>
+    <button onclick="resetFilters()">Clear Filters</button>
+  </div>
+
+  <div id="appContainer"></div>
+</main>
+
+<div class="modal-backdrop" id="backupModal">
+  <div class="modal">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h2 style="margin:0;">Backup &amp; Export Data</h2>
+      <button onclick="closeBackupModal()">Close</button>
+    </div>
+    <p style="color:var(--muted); font-size:0.9rem;">
+      Download your vocabulary deck as JSON or CSV for GitHub or external study tools, or import a JSON backup.
+    </p>
+    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+      <button class="primary" onclick="downloadJSON()">Download JSON</button>
+      <button onclick="downloadCSV()">Download CSV</button>
+      <button onclick="exportCurrentJSON()">Copy JSON Below</button>
+      <button onclick="importJSON()">Import JSON from Box</button>
+    </div>
+    <textarea id="jsonBox" placeholder="JSON data will appear here or paste JSON to import..."></textarea>
+    <div id="backupMsg" style="font-size:0.85rem; color:var(--sage);"></div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "lexibook_hg_b1_v1";
+
+const DEFAULT_WORDS = [
+  // Chapter 1
+  { id: 1, chapter: "Chapter 1", word: "reaping", pos: "Noun", meaning: "A yearly selection or harvesting event; in the story, the ceremony that chooses young tributes.", bookQuote: "The reaping is held every year in District 12 to pick one boy and one girl for the Games.", practiceQuote: "Students waited nervously in the square before the annual selection began." },
+  { id: 2, chapter: "Chapter 1", word: "poaching", pos: "Verb", meaning: "Illegally hunting, fishing, or taking food from restricted land.", bookQuote: "Hunting outside the fence is poaching, and getting caught means serious punishment.", practiceQuote: "He went into the woods early in the morning to avoid getting caught poaching." },
+  { id: 3, chapter: "Chapter 1", word: "desperate", pos: "Adjective", meaning: "Feeling hopeless and ready to take big risks because you urgently need help or food.", bookQuote: "Hungry families in the Seam often grew desperate when winter arrived.", practiceQuote: "When the rain stopped for months, the farmers made a desperate plan to save their crops." },
+  { id: 4, chapter: "Chapter 1", word: "stand out", pos: "Phrasal verb", meaning: "To be clearly noticeable or different from other people or things.", bookQuote: "With her dark hair and gray eyes, Katniss did not stand out in the Seam.", practiceQuote: "His bright jacket made him stand out in the crowded train station." },
+
+  // Chapter 2
+  { id: 5, chapter: "Chapter 2", word: "volunteer", pos: "Verb", meaning: "To offer to do something or take someone's place without being forced.", bookQuote: "Katniss stepped forward to volunteer as tribute to save her younger sister Prim.", practiceQuote: "Several classmates offered to volunteer at the community shelter on Saturday." },
+  { id: 6, chapter: "Chapter 2", word: "defiance", pos: "Noun", meaning: "Open refusal to obey a rule, authority, or expectation.", bookQuote: "A quiet wave of defiance moved through the crowd after the choice was made.", practiceQuote: "Leaving the room without permission was seen as an act of defiance." },
+  { id: 7, chapter: "Chapter 2", word: "faint", pos: "Verb", meaning: "To lose consciousness for a short time, often from shock, heat, or weakness.", bookQuote: "Prim nearly fainted from fear when her name was called out loud.", practiceQuote: "She felt dizzy in the hot sun and sat down before she could faint." },
+  { id: 8, chapter: "Chapter 2", word: "keep one's head up", pos: "Idiom", meaning: "To stay brave, calm, and proud in a difficult situation.", bookQuote: "Katniss tried to keep her head up as she walked toward the stage.", practiceQuote: "Even after losing the match, the team kept their heads up and smiled." },
+
+  // Chapter 3
+  { id: 9, chapter: "Chapter 3", word: "farewell", pos: "Noun", meaning: "A goodbye, especially a formal or emotional one before a long trip or separation.", bookQuote: "The Justice Building filled with tearful farewells before the tributes left for the Capitol.", practiceQuote: "They said their farewells at the station before the night train departed." },
+  { id: 10, chapter: "Chapter 3", word: "token", pos: "Noun", meaning: "A small object kept as a memory or symbol of someone or a place.", bookQuote: "Each tribute was allowed one small personal token to carry into the arena.", practiceQuote: "She kept a pressed leaf inside her notebook as a token of her trip." },
+  { id: 11, chapter: "Chapter 3", word: "reluctant", pos: "Adjective", meaning: "Hesitant and unwilling to do something.", bookQuote: "Madge was reluctant at first, yet she pinned the mockingjay pin onto Katniss's shirt.", practiceQuote: "He was reluctant to speak in front of the whole class, though his ideas were strong." },
+  { id: 12, chapter: "Chapter 3", word: "set off", pos: "Phrasal verb", meaning: "To begin a journey or trip.", bookQuote: "The high-speed train set off toward the Capitol with the tributes inside.", practiceQuote: "We set off at six in the morning to beat the city traffic." },
+
+  // Chapter 4
+  { id: 13, chapter: "Chapter 4", word: "mentor", pos: "Noun", meaning: "An experienced person who advises and guides someone with less experience.", bookQuote: "Haymitch was their assigned mentor, even though he spent most of his time drinking.", practiceQuote: "A good mentor can help new workers learn practical skills much faster." },
+  { id: 14, chapter: "Chapter 4", word: "survive", pos: "Verb", meaning: "To stay alive in a dangerous situation or manage to keep going through hardship.", bookQuote: "To survive the arena, they needed teamwork and smart decisions.", practiceQuote: "Many desert plants have thick stems that help them survive long dry seasons." },
+  { id: 15, chapter: "Chapter 4", word: "harsh", pos: "Adjective", meaning: "Cruel, severe, or unpleasantly rough.", bookQuote: "Life in the mining district was harsh, leaving little room for comfort.", practiceQuote: "The winter wind was harsh, so everyone wore heavy coats and scarves." },
+  { id: 16, chapter: "Chapter 4", word: "lash out", pos: "Phrasal verb", meaning: "To suddenly attack someone physically or with angry words.", bookQuote: "When Haymitch mocked them, Katniss felt an urge to lash out at him.", practiceQuote: "Tired and stressed, he lashed out unfairly instead of explaining the problem." },
+
+  // Chapter 5
+  { id: 17, chapter: "Chapter 5", word: "extravagant", pos: "Adjective", meaning: "Spending or showing much more money, decoration, or style than is normal or necessary.", bookQuote: "The Capitol banquet featured extravagant dishes that looked almost too bright to eat.", practiceQuote: "They planned a simple birthday dinner instead of an extravagant party." },
+  { id: 18, chapter: "Chapter 5", word: "spectacle", pos: "Noun", meaning: "An unusual, dramatic, or eye-catching public display.", bookQuote: "The opening ceremony turned the tributes' arrival into a grand spectacle.", practiceQuote: "The fireworks display over the bay was an unforgettable spectacle." },
+  { id: 19, chapter: "Chapter 5", word: "flawless", pos: "Adjective", meaning: "Without any mistakes, defects, or imperfections.", bookQuote: "Cinna wanted the tributes' costumes to look striking and nearly flawless.", practiceQuote: "Her presentation was clear and almost flawless from start to finish." },
+  { id: 20, chapter: "Chapter 5", word: "dress up", pos: "Phrasal verb", meaning: "To wear special, formal, or unusual clothes for an event.", bookQuote: "The stylists dressed up the tributes in flames so people would remember them.", practiceQuote: "Everyone likes to dress up for the school festival at the end of the year." },
+
+  // Chapter 6
+  { id: 21, chapter: "Chapter 6", word: "avox", pos: "Noun", meaning: "In the story, a servant whose tongue has been removed as punishment for breaking the law.", bookQuote: "Seeing the silent Avox girl at the table made Katniss remember the Capitol's cruelty.", practiceQuote: "In many stories, characters who lose their voice communicate through careful gestures." },
+  { id: 22, chapter: "Chapter 6", word: "luxury", pos: "Noun", meaning: "Great comfort or expensive things that are pleasant but not necessary for life.", bookQuote: "Hot running water and soft beds felt like pure luxury after District 12.", practiceQuote: "Having extra free time on Sunday afternoon feels like a real luxury." },
+  { id: 23, chapter: "Chapter 6", word: "cautious", pos: "Adjective", meaning: "Careful to avoid danger, mistakes, or unwanted attention.", bookQuote: "Katniss stayed cautious around new people in the Capitol.", practiceQuote: "Investors should stay cautious and read the terms before signing." },
+  { id: 24, chapter: "Chapter 6", word: "bring up", pos: "Phrasal verb", meaning: "To mention a topic or start talking about something.", bookQuote: "Peeta brought up the memory of the bread Katniss had given him years earlier.", practiceQuote: "Nobody wanted to bring up the budget cuts during the lunch break." },
+
+  // Chapter 7
+  { id: 25, chapter: "Chapter 7", word: "alliance", pos: "Noun", meaning: "An agreement between people or groups to support each other for a shared goal.", bookQuote: "Stronger districts often formed an alliance early to hunt down weaker tributes.", practiceQuote: "The two small clubs formed an alliance to organize the book fair together." },
+  { id: 26, chapter: "Chapter 7", word: "rival", pos: "Noun", meaning: "A person or group competing against you in a contest or struggle.", bookQuote: "During training, Katniss watched her rivals closely to see their strengths.", practiceQuote: "They are fierce rivals on the court but friendly once the match ends." },
+  { id: 27, chapter: "Chapter 7", word: "reckless", pos: "Adjective", meaning: "Acting too fast or boldly without thinking about danger or consequences.", bookQuote: "Shooting an arrow near the Gamemakers seemed reckless at first glance.", practiceQuote: "Riding a bike without brakes down a steep hill is reckless." },
+  { id: 28, chapter: "Chapter 7", word: "size up", pos: "Phrasal verb", meaning: "To look at someone or something carefully to judge their ability or character.", bookQuote: "The tributes sized each other up in the gymnasium on the first morning.", practiceQuote: "She took a moment to size up the situation before making a move." },
+
+  // Chapter 8
+  { id: 29, chapter: "Chapter 8", word: "frustrate", pos: "Verb", meaning: "To make someone feel annoyed or discouraged because they cannot achieve something easily.", bookQuote: "The lack of attention from the Gamemakers began to frustrate Katniss.", practiceQuote: "Slow internet connections can frustrate students during an online exam." },
+  { id: 30, chapter: "Chapter 8", word: "score", pos: "Noun", meaning: "A rating or points given to show how well someone performed.", bookQuote: "Katniss's high training score surprised everyone watching the broadcast.", practiceQuote: "A strong practice score boosted her confidence before the final test." },
+  { id: 31, chapter: "Chapter 8", word: "nervous", pos: "Adjective", meaning: "Worried or slightly scared about something that might happen.", bookQuote: "Waiting alone before a private session made even tough tributes nervous.", practiceQuote: "He always feels a bit nervous right before a job interview." },
+  { id: 32, chapter: "Chapter 8", word: "let down", pos: "Phrasal verb", meaning: "To disappoint someone by failing to do what they hoped or expected.", bookQuote: "Katniss did not want to let down Cinna or the people back home.", practiceQuote: "Good teammates never let each other down when things get tough." },
+
+  // Chapter 9
+  { id: 33, chapter: "Chapter 9", word: "charm", pos: "Noun", meaning: "A pleasant, attractive quality that makes people like you.", bookQuote: "Peeta used humor and charm to win over the live television audience.", practiceQuote: "The small town has a quiet charm that visitors love." },
+  { id: 34, chapter: "Chapter 9", word: "confess", pos: "Verb", meaning: "To admit something personal, secret, or honest.", bookQuote: "Peeta's public confession about his feelings changed how viewers saw them.", practiceQuote: "She confessed that she had forgotten to set her alarm for class." },
+  { id: 35, chapter: "Chapter 9", word: "genuine", pos: "Adjective", meaning: "Real, honest, and sincere rather than fake.", bookQuote: "Katniss wondered whether Peeta's kind words were genuine or part of a plan.", practiceQuote: "His genuine smile put the new students at ease right away." },
+  { id: 36, chapter: "Chapter 9", word: "win over", pos: "Phrasal verb", meaning: "To gain someone's support, approval, or affection.", bookQuote: "A likable interview can win over sponsors who fund gifts in the arena.", practiceQuote: "Clear examples helped win over the committee to approve the project." },
+
+  // Chapter 10
+  { id: 37, chapter: "Chapter 10", word: "launch", pos: "Verb", meaning: "To send something into motion or start an event or action.", bookQuote: "Tributes rose on metal cylinders as the Games were about to launch.", practiceQuote: "The school will launch a new reading club next month." },
+  { id: 38, chapter: "Chapter 10", word: "panic", pos: "Noun", meaning: "Sudden, strong fear that stops people from thinking clearly.", bookQuote: "Panic broke out on the launch pads when someone stepped off too early.", practiceQuote: "A sudden power outage caused brief panic in the dark hallway." },
+  { id: 39, chapter: "Chapter 10", word: "alert", pos: "Adjective", meaning: "Quick to notice danger or changes; wide awake and watchful.", bookQuote: "Katniss stayed alert from the first second the gong sounded.", practiceQuote: "Drivers need to stay alert when fog covers the highway." },
+  { id: 40, chapter: "Chapter 10", word: "grab and run", pos: "Idiom", meaning: "To take something quickly and leave immediately to stay safe.", bookQuote: "Haymitch's simple advice at the start was to grab a backpack and run.", practiceQuote: "When the alarm rang, we did not stop to pack—we just grabbed our bags and ran." },
+
+  // Chapter 11
+  { id: 41, chapter: "Chapter 11", word: "scavenge", pos: "Verb", meaning: "To search for useful items or food among waste or left-behind supplies.", bookQuote: "Tributes who skipped the main pile had to scavenge for tools later.", practiceQuote: "Birds often scavenge for crumbs around the park benches after lunch." },
+  { id: 42, chapter: "Chapter 11", word: "shelter", pos: "Noun", meaning: "A place that gives protection from bad weather or danger.", bookQuote: "Finding a safe shelter before nightfall became Katniss's top priority.", practiceQuote: "Hikers built a quick shelter under the rocks when the storm started." },
+  { id: 43, chapter: "Chapter 11", word: "exhausted", pos: "Adjective", meaning: "Extremely tired, with very little energy left.", bookQuote: "After running all day, Katniss felt exhausted but still refused to sleep.", practiceQuote: "After a long hike up the mountain, everyone was exhausted." },
+  { id: 44, chapter: "Chapter 11", word: "watch out for", pos: "Phrasal verb", meaning: "To stay careful and look out for danger or traps.", bookQuote: "Katniss had to watch out for both rival tributes and hazards in the woods.", practiceQuote: "Watch out for wet steps near the entrance when it rains." },
+
+  // Chapter 12
+  { id: 45, chapter: "Chapter 12", word: "dehydrate", pos: "Verb", meaning: "To lose too much water from the body so you become very thirsty or weak.", bookQuote: "Without clean water, a tribute can dehydrate quickly under the hot sun.", practiceQuote: "Remember to drink water regularly so you do not dehydrate during exercise." },
+  { id: 46, chapter: "Chapter 12", word: "resource", pos: "Noun", meaning: "Something useful that you can use to solve a problem or stay alive.", bookQuote: "Fresh water was the most valuable resource in that part of the arena.", practiceQuote: "Online dictionaries are a helpful resource when you are reading in English." },
+  { id: 47, chapter: "Chapter 12", word: "exhausting", pos: "Adjective", meaning: "Causing great tiredness or using up lots of energy.", bookQuote: "Searching for water under a blazing sky was exhausting work.", practiceQuote: "Moving heavy boxes upstairs all afternoon was exhausting." },
+  { id: 48, chapter: "Chapter 12", word: "run out of", pos: "Phrasal verb", meaning: "To use up all of something so none is left.", bookQuote: "Katniss worried she would run out of water before finding a stream.", practiceQuote: "We ran out of milk this morning, so I have to stop by the store." },
+
+  // Chapter 13
+  { id: 49, chapter: "Chapter 13", word: "ambush", pos: "Noun", meaning: "A surprise attack from a hidden position.", bookQuote: "The careers set a trap near the fire, hoping to ambush anyone who came close.", practiceQuote: "In the story, the travelers avoided an ambush by taking a quieter trail." },
+  { id: 50, chapter: "Chapter 13", word: "blaze", pos: "Verb", meaning: "To burn brightly and strongly with flames.", bookQuote: "Fireballs began to blaze among the trees, driving tributes toward danger.", practiceQuote: "A warm fire began to blaze in the stove once the dry wood caught." },
+  { id: 51, chapter: "Chapter 13", word: "panicked", pos: "Adjective", meaning: "Feeling sudden, strong fear and acting without calm thought.", bookQuote: "Panicked tributes ran blindly through the smoke without checking their path.", practiceQuote: "A panicked crowd hurried toward the exit when the lights flickered." },
+  { id: 52, chapter: "Chapter 13", word: "get away", pos: "Phrasal verb", meaning: "To escape from someone chasing you or leave a dangerous place.", bookQuote: "Burned and hurt, Katniss barely managed to get away from the fire.", practiceQuote: "They got away just before the heavy gate closed." },
+
+  // Chapter 14
+  { id: 53, chapter: "Chapter 14", word: "ally", pos: "Noun", meaning: "A person or group that helps and supports you, especially in a difficult struggle.", bookQuote: "Rue became a trusted ally when she showed Katniss where to find water.", practiceQuote: "Having a reliable ally makes a tough group project much easier." },
+  { id: 54, chapter: "Chapter 14", word: "truce", pos: "Noun", meaning: "An agreement to stop fighting or competing for a period of time.", bookQuote: "For a brief moment, two young tributes shared a quiet truce of trust.", practiceQuote: "The two neighbors called a truce and agreed to trim the shared hedge." },
+  { id: 55, chapter: "Chapter 14", word: "clever", pos: "Adjective", meaning: "Quick to understand things and find smart solutions.", bookQuote: "Rue proved to be clever and agile high up in the treetops.", practiceQuote: "That was a clever way to organize your notes by topic." },
+  { id: 56, chapter: "Chapter 14", word: "team up", pos: "Phrasal verb", meaning: "To join forces with another person to work together.", bookQuote: "Katniss and Rue teamed up to gather supplies and watch each other's backs.", practiceQuote: "Two students teamed up to build a model bridge for the science fair." },
+
+  // Chapter 15
+  { id: 57, chapter: "Chapter 15", word: "stockpile", pos: "Noun", meaning: "A large supply of goods or items stored up for future use.", bookQuote: "The career pack guarded a large stockpile of food and weapons near the lake.", practiceQuote: "The town kept a stockpile of blankets and water for winter storms." },
+  { id: 58, chapter: "Chapter 15", word: "sabotage", pos: "Verb", meaning: "To deliberately damage or ruin someone's plans or supplies.", bookQuote: "Katniss looked for a way to sabotage the careers' food pile without being seen.", practiceQuote: "Rain threatened to sabotage their outdoor picnic plans." },
+  { id: 59, chapter: "Chapter 15", word: "risky", pos: "Adjective", meaning: "Likely to cause harm, loss, or trouble.", bookQuote: "Climbing above the camp to cut down a tracker jacker nest was risky.", practiceQuote: "Crossing the river on slippery stones looked too risky." },
+  { id: 60, chapter: "Chapter 15", word: "take advantage of", pos: "Idiom", meaning: "To make good use of a chance or situation.", bookQuote: "Katniss decided to take advantage of the confusion to ruin their supplies.", practiceQuote: "We took advantage of the sunny afternoon to go for a long walk." },
+
+  // Chapter 16
+  { id: 61, chapter: "Chapter 16", word: "sting", pos: "Verb", meaning: "To cause a sharp pain, like an insect bite or a harsh remark.", bookQuote: "Tracker jacker venom could sting badly and cause dangerous hallucinations.", practiceQuote: "Cold wind can make your cheeks sting after a few minutes outside." },
+  { id: 62, chapter: "Chapter 16", word: "hallucination", pos: "Noun", meaning: "Seeing, hearing, or feeling something that is not really there.", bookQuote: "Poisonous stings triggered vivid hallucinations that confused the tributes.", practiceQuote: "Extreme tiredness and fever can sometimes cause strange dreams or hallucinations." },
+  { id: 63, chapter: "Chapter 16", word: "disoriented", pos: "Adjective", meaning: "Confused about where you are, what time it is, or what to do next.", bookQuote: "Katniss felt dizzy and disoriented after taking several painful stings.", practiceQuote: "Waking up from a deep nap in a dark room can leave you disoriented." },
+  { id: 64, chapter: "Chapter 16", word: "pass out", pos: "Phrasal verb", meaning: "To faint or lose consciousness.", bookQuote: "Weakened by poison and pain, Katniss nearly passed out on the forest floor.", practiceQuote: "He skipped breakfast and felt so weak he almost passed out." },
+
+  // Chapter 17
+  { id: 65, chapter: "Chapter 17", word: "recover", pos: "Verb", meaning: "To get better after an illness, injury, or shock.", bookQuote: "It took days for Katniss to recover her strength after the tracker jacker attack.", practiceQuote: "Rest and good food helped her recover quickly from the cold." },
+  { id: 66, chapter: "Chapter 17", word: "wound", pos: "Noun", meaning: "An injury to the body, especially a cut or hurt caused by a weapon or fall.", bookQuote: "She cleaned her wounds carefully so infection would not slow her down.", practiceQuote: "The nurse put a clean bandage over the small wound on his arm." },
+  { id: 67, chapter: "Chapter 17", word: "frail", pos: "Adjective", meaning: "Weak, delicate, or easily broken or harmed.", bookQuote: "Seeing how frail Peeta looked made Katniss realize how badly he was hurt.", practiceQuote: "The old wooden bridge looked too frail to hold heavy loads." },
+  { id: 68, chapter: "Chapter 17", word: "pull through", pos: "Phrasal verb", meaning: "To survive a serious illness, injury, or difficult period.", bookQuote: "Katniss hoped Peeta's wound would not get worse so he could pull through.", practiceQuote: "With care and patience, the injured bird managed to pull through." },
+
+  // Chapter 18
+  { id: 69, chapter: "Chapter 18", word: "grief", pos: "Noun", meaning: "Deep sadness, especially after losing someone you care about.", bookQuote: "Heavy grief filled Katniss when she realized Rue could not be saved.", practiceQuote: "Music and quiet company helped ease their grief after the loss." },
+  { id: 70, chapter: "Chapter 18", word: "mourn", pos: "Verb", meaning: "To feel or show sorrow for someone's death or loss.", bookQuote: "Katniss gathered flowers to mourn Rue in a way the Capitol did not expect.", practiceQuote: "The community gathered in the square to mourn the passing of an elder." },
+  { id: 71, chapter: "Chapter 18", word: "sorrowful", pos: "Adjective", meaning: "Full of sadness or regret.", bookQuote: "A sorrowful melody echoed through the trees as Katniss said goodbye.", practiceQuote: "She gave a sorrowful sigh as she closed the old photo album." },
+  { id: 72, chapter: "Chapter 18", word: "pay respects", pos: "Idiom", meaning: "To show honor, care, or remembrance for someone, often after a death.", bookQuote: "Covering Rue with flowers was Katniss's way of paying respects to her friend.", practiceQuote: "Neighbors visited the family to pay their respects." }
+];
+
+const OLD_ES = {"1": "la cosecha (sorteo de tributos)", "2": "caza furtiva", "3": "desesperado", "4": "destacar, sobresalir", "5": "ofrecerse como voluntario", "6": "desafío, rebeldía", "7": "desmayarse", "8": "mantener la frente en alto", "9": "despedida", "10": "recuerdo, amuleto", "11": "reacio, poco dispuesto", "12": "partir, emprender viaje", "13": "mentor, guía", "14": "sobrevivir", "15": "duro, severo", "16": "arremeter, estallar contra alguien", "17": "extravagante, ostentoso", "18": "espectáculo", "19": "impecable, perfecto", "20": "vestir de gala, disfrazar", "21": "avox (sirviente sin lengua)", "22": "lujo", "23": "cauteloso", "24": "mencionar, sacar un tema", "25": "alianza", "26": "rival", "27": "imprudente, temerario", "28": "evaluar, medir con la mirada", "29": "frustrar", "30": "puntaje", "31": "nervioso", "32": "decepcionar", "33": "encanto", "34": "confesar", "35": "sincero, auténtico", "36": "ganarse a alguien", "37": "lanzar, dar inicio", "38": "pánico", "39": "alerta, atento", "40": "agarrar y correr", "41": "hurgar, rebuscar", "42": "refugio", "43": "agotado", "44": "tener cuidado con", "45": "deshidratarse", "46": "recurso", "47": "agotador", "48": "quedarse sin", "49": "emboscada", "50": "arder", "51": "aterrado", "52": "escapar", "53": "aliado", "54": "tregua", "55": "listo, ingenioso", "56": "formar equipo", "57": "reserva, acopio", "58": "sabotear", "59": "arriesgado", "60": "aprovechar", "61": "picar, arder", "62": "alucinación", "63": "desorientado", "64": "desmayarse", "65": "recuperarse", "66": "herida", "67": "frágil, débil", "68": "salir adelante", "69": "dolor, duelo", "70": "llorar la muerte de, estar de luto", "71": "afligido, triste", "72": "presentar sus respetos"};
+// Original words that were not found in the text of their chapter
+const NOT_IN_TEXT = new Set([4, 6, 8, 9, 11, 12, 14, 15, 17, 18, 19, 20, 22, 23, 24, 25, 26, 27, 29, 31, 32, 34, 35, 38, 39, 40, 41, 42, 44, 46, 47, 48, 49, 51, 53, 54, 55, 56, 57, 58, 59, 60, 62, 63, 64, 65, 67, 68, 69, 70, 71, 72]);
+const MORE_WORDS = [
+  {"id": 101, "chapter": "Chapter 1", "word": "stretch", "pos": "Verb", "meaning": "To make your arms, legs, or body longer or straighter.", "es": "estirar(se)", "bookQuote": "On the morning of the reaping, Katniss reaches across the bed looking for Prim.", "practiceQuote": "I always stretch my arms when I wake up."},
+  {"id": 102, "chapter": "Chapter 1", "word": "ugly", "pos": "Adjective", "meaning": "Not attractive or pleasant to look at. In the book you will see \"ugliest\" (the most ugly).", "es": "feo (ugliest: el más feo)", "bookQuote": "Katniss thinks Prim's cat is the ugliest cat in the world.", "practiceQuote": "The old building was ugly, but it was warm inside."},
+  {"id": 103, "chapter": "Chapter 1", "word": "hunt", "pos": "Verb", "meaning": "To chase and kill wild animals, usually for food.", "es": "cazar", "bookQuote": "Katniss and Gale hunt in the woods to feed their families.", "practiceQuote": "Owls hunt at night."},
+  {"id": 104, "chapter": "Chapter 1", "word": "fence", "pos": "Noun", "meaning": "A barrier made of wood or wire around an area of land.", "es": "cerca, reja", "bookQuote": "A tall fence separates District 12 from the woods.", "practiceQuote": "The dog jumped over the garden fence."},
+  {"id": 105, "chapter": "Chapter 1", "word": "bow", "pos": "Noun", "meaning": "A curved weapon that shoots arrows.", "es": "arco", "bookQuote": "Katniss keeps her bow hidden in the woods.", "practiceQuote": "She learned to use a bow at summer camp."},
+  {"id": 106, "chapter": "Chapter 1", "word": "trade", "pos": "Verb", "meaning": "To exchange goods for other goods or money.", "es": "intercambiar, comerciar", "bookQuote": "Katniss trades her fish and game at the Hob.", "practiceQuote": "The children like to trade stickers."},
+  {"id": 107, "chapter": "Chapter 1", "word": "starve", "pos": "Verb", "meaning": "To suffer or die because you do not have enough food.", "es": "morir de hambre", "bookQuote": "Without hunting, Katniss's family could starve.", "practiceQuote": "Many animals starve during very long winters."},
+  {"id": 108, "chapter": "Chapter 1", "word": "odds", "pos": "Noun", "meaning": "The chances that something will happen.", "es": "probabilidades", "bookQuote": "The odds of being chosen grow when a child adds more entries.", "practiceQuote": "The odds of winning the lottery are very small."},
+  {"id": 109, "chapter": "Chapter 1", "word": "mayor", "pos": "Noun", "meaning": "The leader of a town or city government.", "es": "alcalde", "bookQuote": "The mayor reads the history of Panem at the ceremony.", "practiceQuote": "The mayor opened the new library."},
+  {"id": 110, "chapter": "Chapter 1", "word": "slip", "pos": "Noun", "meaning": "A small piece of paper.", "es": "papelito", "bookQuote": "Names written on slips of paper wait inside glass balls.", "practiceQuote": "He wrote the phone number on a slip of paper."},
+  {"id": 201, "chapter": "Chapter 2", "word": "climb", "pos": "Verb", "meaning": "To go up something using your hands and feet.", "es": "trepar, escalar", "bookQuote": "Katniss slowly climbs the steps to the stage.", "practiceQuote": "The cat can climb trees easily."},
+  {"id": 202, "chapter": "Chapter 2", "word": "breathe", "pos": "Verb", "meaning": "To take air into your body and let it out.", "es": "respirar", "bookQuote": "Katniss finds it hard to breathe after hearing Prim's name.", "practiceQuote": "Breathe slowly if you feel stressed."},
+  {"id": 203, "chapter": "Chapter 2", "word": "bread", "pos": "Noun", "meaning": "A food made from flour and water and baked.", "es": "pan", "bookQuote": "Katniss remembers the bread that Peeta threw to her.", "practiceQuote": "We buy fresh bread every morning."},
+  {"id": 204, "chapter": "Chapter 2", "word": "rain", "pos": "Noun", "meaning": "Water that falls from the clouds.", "es": "lluvia", "bookQuote": "Katniss remembers a day of cold rain when her family was hungry.", "practiceQuote": "The rain stopped before lunch."},
+  {"id": 205, "chapter": "Chapter 2", "word": "weak", "pos": "Adjective", "meaning": "Having little strength or energy.", "es": "débil", "bookQuote": "Hunger had made Katniss very weak that spring.", "practiceQuote": "I felt weak after having the flu."},
+  {"id": 206, "chapter": "Chapter 2", "word": "bakery", "pos": "Noun", "meaning": "A shop where bread and cakes are made or sold.", "es": "panadería", "bookQuote": "Peeta's family owns the bakery in town.", "practiceQuote": "There is a small bakery near my house."},
+  {"id": 207, "chapter": "Chapter 2", "word": "burn", "pos": "Verb", "meaning": "To damage something with fire or heat.", "es": "quemar", "bookQuote": "Peeta let the loaves burn a little in the oven.", "practiceQuote": "Be careful not to burn the rice."},
+  {"id": 208, "chapter": "Chapter 2", "word": "hope", "pos": "Noun", "meaning": "The feeling that something good can happen.", "es": "esperanza", "bookQuote": "A dandelion gave young Katniss new hope.", "practiceQuote": "The good news gave us hope."},
+  {"id": 209, "chapter": "Chapter 2", "word": "owe", "pos": "Verb", "meaning": "To need to pay or give something back to someone.", "es": "deber (algo a alguien)", "bookQuote": "Katniss feels that she still owes Peeta for his help.", "practiceQuote": "I owe my brother ten soles."},
+  {"id": 210, "chapter": "Chapter 2", "word": "shake hands", "pos": "Idiom", "meaning": "To hold someone's hand and move it as a greeting or agreement.", "es": "darse la mano", "bookQuote": "The two tributes must shake hands on the stage.", "practiceQuote": "The players shake hands after the game."},
+  {"id": 301, "chapter": "Chapter 3", "word": "custody", "pos": "Noun", "meaning": "The state of being held and guarded by police or officials.", "es": "custodia", "bookQuote": "The tributes are taken into custody after the anthem.", "practiceQuote": "The police kept the suspect in custody."},
+  {"id": 302, "chapter": "Chapter 3", "word": "hug", "pos": "Verb", "meaning": "To put your arms around someone to show love.", "es": "abrazar", "bookQuote": "Katniss hugs Prim and her mother tightly.", "practiceQuote": "I hug my grandmother when I visit her."},
+  {"id": 303, "chapter": "Chapter 3", "word": "promise", "pos": "Verb", "meaning": "To say that you will definitely do something.", "es": "prometer", "bookQuote": "Katniss promises Prim that she will really try to win.", "practiceQuote": "I promise to call you tonight."},
+  {"id": 304, "chapter": "Chapter 3", "word": "cry", "pos": "Verb", "meaning": "To produce tears because you are sad or hurt.", "es": "llorar", "bookQuote": "Katniss does not want to cry in front of the cameras.", "practiceQuote": "The baby started to cry."},
+  {"id": 305, "chapter": "Chapter 3", "word": "visit", "pos": "Verb", "meaning": "To go to see a person or place.", "es": "visitar", "bookQuote": "Several people come to visit Katniss before she leaves.", "practiceQuote": "We visit my aunt on Sundays."},
+  {"id": 306, "chapter": "Chapter 3", "word": "pin", "pos": "Noun", "meaning": "A small decoration that you fasten to your clothes.", "es": "broche, prendedor", "bookQuote": "Madge gives Katniss a gold pin with a bird on it.", "practiceQuote": "She wore a silver pin on her jacket."},
+  {"id": 307, "chapter": "Chapter 3", "word": "cookie", "pos": "Noun", "meaning": "A small, flat, sweet cake.", "es": "galleta", "bookQuote": "Peeta's father brings Katniss some cookies.", "practiceQuote": "Would you like a cookie with your tea?"},
+  {"id": 308, "chapter": "Chapter 3", "word": "squirrel", "pos": "Noun", "meaning": "A small animal with a thick tail that lives in trees.", "es": "ardilla", "bookQuote": "The baker has often traded bread for Katniss's squirrels.", "practiceQuote": "A squirrel ran up the tree."},
+  {"id": 309, "chapter": "Chapter 3", "word": "weapon", "pos": "Noun", "meaning": "An object used to fight or attack.", "es": "arma", "bookQuote": "Katniss wonders what weapon she will find in the arena.", "practiceQuote": "Weapons are not allowed on the plane."},
+  {"id": 310, "chapter": "Chapter 3", "word": "train station", "pos": "Noun", "meaning": "A place where trains stop for passengers.", "es": "estación de tren", "bookQuote": "Many cameras are waiting at the train station.", "practiceQuote": "I will meet you at the train station."},
+  {"id": 401, "chapter": "Chapter 4", "word": "vomit", "pos": "Verb", "meaning": "To bring food from your stomach up through your mouth.", "es": "vomitar", "bookQuote": "Haymitch drinks so much that he starts to vomit.", "practiceQuote": "The medicine made him want to vomit."},
+  {"id": 402, "chapter": "Chapter 4", "word": "window", "pos": "Noun", "meaning": "An opening in a wall with glass in it.", "es": "ventana", "bookQuote": "Katniss looks out of the train window.", "practiceQuote": "Please open the window."},
+  {"id": 403, "chapter": "Chapter 4", "word": "clean up", "pos": "Phrasal verb", "meaning": "To remove dirt or mess.", "es": "limpiar, asear", "bookQuote": "Peeta offers to clean up Haymitch.", "practiceQuote": "Please clean up your room."},
+  {"id": 404, "chapter": "Chapter 4", "word": "knife", "pos": "Noun", "meaning": "A tool with a sharp blade for cutting.", "es": "cuchillo", "bookQuote": "Katniss sticks a knife into the table between Haymitch's hand and the bottle.", "practiceQuote": "Use a sharp knife to cut the meat."},
+  {"id": 405, "chapter": "Chapter 4", "word": "advice", "pos": "Noun", "meaning": "An opinion about what someone should do.", "es": "consejo", "bookQuote": "The tributes want useful advice from Haymitch.", "practiceQuote": "My teacher gave me good advice."},
+  {"id": 406, "chapter": "Chapter 4", "word": "stare", "pos": "Verb", "meaning": "To look at someone or something for a long time.", "es": "mirar fijamente", "bookQuote": "Haymitch stops to stare at Katniss and Peeta.", "practiceQuote": "It is rude to stare at people."},
+  {"id": 407, "chapter": "Chapter 4", "word": "deal", "pos": "Noun", "meaning": "An agreement between two or more people.", "es": "trato, acuerdo", "bookQuote": "Haymitch makes a deal: he will help them if they obey him.", "practiceQuote": "We made a deal to share the work."},
+  {"id": 408, "chapter": "Chapter 4", "word": "dandelion", "pos": "Noun", "meaning": "A small wild plant with a bright yellow flower.", "es": "diente de león", "bookQuote": "Katniss associates the dandelion with survival.", "practiceQuote": "The field was full of dandelions."},
+  {"id": 409, "chapter": "Chapter 4", "word": "crowd", "pos": "Noun", "meaning": "A large group of people in one place.", "es": "multitud", "bookQuote": "An excited crowd waits for the train in the Capitol.", "practiceQuote": "There was a big crowd at the concert."},
+  {"id": 410, "chapter": "Chapter 4", "word": "wave", "pos": "Verb", "meaning": "To move your hand in the air to greet someone.", "es": "saludar con la mano", "bookQuote": "Peeta begins to wave at the people outside the window.", "practiceQuote": "I saw my friend and waved."},
+  {"id": 501, "chapter": "Chapter 5", "word": "strip", "pos": "Noun", "meaning": "A long, narrow piece of something.", "es": "tira", "bookQuote": "Venia pulls strips of fabric off Katniss's legs.", "practiceQuote": "Cut the paper into strips."},
+  {"id": 502, "chapter": "Chapter 5", "word": "stylist", "pos": "Noun", "meaning": "A person whose job is to design someone's appearance.", "es": "estilista", "bookQuote": "Cinna is the stylist who prepares Katniss.", "practiceQuote": "The stylist chose a blue dress."},
+  {"id": 503, "chapter": "Chapter 5", "word": "naked", "pos": "Adjective", "meaning": "Not wearing any clothes.", "es": "desnudo", "bookQuote": "Katniss feels uncomfortable standing naked in front of her prep team.", "practiceQuote": "The trees look naked in winter."},
+  {"id": 504, "chapter": "Chapter 5", "word": "costume", "pos": "Noun", "meaning": "Clothes worn to look like someone or something else.", "es": "disfraz, traje", "bookQuote": "Cinna creates an unusual costume for the parade.", "practiceQuote": "He wore a pirate costume to the party."},
+  {"id": 505, "chapter": "Chapter 5", "word": "flame", "pos": "Noun", "meaning": "The bright, hot gas that you see in a fire.", "es": "llama", "bookQuote": "Artificial flames shine behind the District 12 tributes.", "practiceQuote": "The candle flame moved in the wind."},
+  {"id": 506, "chapter": "Chapter 5", "word": "chariot", "pos": "Noun", "meaning": "An open vehicle with two wheels pulled by horses.", "es": "carroza, carro de caballos", "bookQuote": "Katniss and Peeta ride into the city on a chariot.", "practiceQuote": "The museum has an ancient chariot."},
+  {"id": 507, "chapter": "Chapter 5", "word": "cheer", "pos": "Verb", "meaning": "To shout to show support or happiness.", "es": "animar, vitorear", "bookQuote": "People cheer loudly when they see the girl on fire.", "practiceQuote": "We cheer for our team."},
+  {"id": 508, "chapter": "Chapter 5", "word": "hold hands", "pos": "Idiom", "meaning": "To walk or sit with your hands joined.", "es": "tomarse de la mano", "bookQuote": "Cinna wants Katniss and Peeta to hold hands during the parade.", "practiceQuote": "The couple likes to hold hands."},
+  {"id": 509, "chapter": "Chapter 5", "word": "unforgettable", "pos": "Adjective", "meaning": "So special that you will always remember it.", "es": "inolvidable", "bookQuote": "Cinna wants the audience to find Katniss unforgettable.", "practiceQuote": "Our trip to Cusco was unforgettable."},
+  {"id": 510, "chapter": "Chapter 5", "word": "bruise", "pos": "Noun", "meaning": "A dark mark on the skin after being hit.", "es": "moretón", "bookQuote": "Peeta's face still has a bruise.", "practiceQuote": "I have a bruise on my knee."},
+  {"id": 601, "chapter": "Chapter 6", "word": "floor", "pos": "Noun", "meaning": "One level of a building.", "es": "piso", "bookQuote": "The District 12 team lives on the twelfth floor.", "practiceQuote": "My office is on the third floor."},
+  {"id": 602, "chapter": "Chapter 6", "word": "elevator", "pos": "Noun", "meaning": "A machine that carries people up and down in a building.", "es": "ascensor", "bookQuote": "Katniss rides a glass elevator in the Training Center.", "practiceQuote": "The elevator is not working today."},
+  {"id": 603, "chapter": "Chapter 6", "word": "shower", "pos": "Noun", "meaning": "A place or device where you wash under falling water.", "es": "ducha", "bookQuote": "The shower in Katniss's room has many buttons.", "practiceQuote": "I take a shower every morning."},
+  {"id": 604, "chapter": "Chapter 6", "word": "button", "pos": "Noun", "meaning": "A small object that you press to make a machine work.", "es": "botón", "bookQuote": "Katniss presses a button in her new room.", "practiceQuote": "Press the red button to stop."},
+  {"id": 605, "chapter": "Chapter 6", "word": "whisper", "pos": "Verb", "meaning": "To speak very quietly.", "es": "susurrar", "bookQuote": "Katniss and Peeta whisper so that nobody can hear their secrets.", "practiceQuote": "Don't whisper during the test."},
+  {"id": 606, "chapter": "Chapter 6", "word": "roof", "pos": "Noun", "meaning": "The top covering of a building.", "es": "techo, azotea", "bookQuote": "Peeta takes Katniss up to the roof at night.", "practiceQuote": "The bird is sitting on the roof."},
+  {"id": 607, "chapter": "Chapter 6", "word": "escape", "pos": "Verb", "meaning": "To get free from a place or danger.", "es": "escapar", "bookQuote": "Katniss once saw a girl trying to escape in the woods.", "practiceQuote": "The rabbit managed to escape."},
+  {"id": 608, "chapter": "Chapter 6", "word": "guilt", "pos": "Noun", "meaning": "The bad feeling you have when you did something wrong.", "es": "culpa", "bookQuote": "Katniss feels guilt because she did not help the girl.", "practiceQuote": "He felt a lot of guilt after the argument."},
+  {"id": 609, "chapter": "Chapter 6", "word": "lie", "pos": "Verb", "meaning": "To say something that is not true.", "es": "mentir", "bookQuote": "Peeta helps Katniss lie about knowing the Avox.", "practiceQuote": "Do not lie to your parents."},
+  {"id": 610, "chapter": "Chapter 6", "word": "view", "pos": "Noun", "meaning": "What you can see from a particular place.", "es": "vista", "bookQuote": "The view of the Capitol lights is amazing.", "practiceQuote": "Our room has a beautiful view of the sea."},
+  {"id": 701, "chapter": "Chapter 7", "word": "training", "pos": "Noun", "meaning": "Practice to learn skills for something.", "es": "entrenamiento", "bookQuote": "Training lasts several days before the Games.", "practiceQuote": "The new employees start training on Monday."},
+  {"id": 702, "chapter": "Chapter 7", "word": "skill", "pos": "Noun", "meaning": "The ability to do something well.", "es": "habilidad", "bookQuote": "Haymitch asks them what skills they have.", "practiceQuote": "Cooking is a useful skill."},
+  {"id": 703, "chapter": "Chapter 7", "word": "strength", "pos": "Noun", "meaning": "Physical power.", "es": "fuerza", "bookQuote": "Katniss says that Peeta has great strength.", "practiceQuote": "You need strength to carry that box."},
+  {"id": 704, "chapter": "Chapter 7", "word": "snare", "pos": "Noun", "meaning": "A trap made with a rope or wire to catch animals.", "es": "trampa de lazo", "bookQuote": "Gale taught Katniss how to make a snare.", "practiceQuote": "The hunter checked his snares."},
+  {"id": 705, "chapter": "Chapter 7", "word": "knot", "pos": "Noun", "meaning": "A place where rope or string is tied.", "es": "nudo", "bookQuote": "Katniss practices tying different knots.", "practiceQuote": "I can't untie this knot."},
+  {"id": 706, "chapter": "Chapter 7", "word": "spear", "pos": "Noun", "meaning": "A long stick with a sharp point, used as a weapon.", "es": "lanza", "bookQuote": "Some tributes are very good at throwing a spear.", "practiceQuote": "The fisherman used a spear."},
+  {"id": 707, "chapter": "Chapter 7", "word": "arrow", "pos": "Noun", "meaning": "A thin stick with a point that is shot from a bow.", "es": "flecha", "bookQuote": "Katniss shoots an arrow at an apple near the Gamemakers.", "practiceQuote": "The arrow hit the center of the target."},
+  {"id": 708, "chapter": "Chapter 7", "word": "target", "pos": "Noun", "meaning": "The thing you try to hit.", "es": "blanco, objetivo", "bookQuote": "Her first shot misses the target.", "practiceQuote": "He threw the ball at the target."},
+  {"id": 709, "chapter": "Chapter 7", "word": "ignore", "pos": "Verb", "meaning": "To pay no attention to someone or something.", "es": "ignorar", "bookQuote": "The Gamemakers ignore Katniss and look at their food.", "practiceQuote": "Don't ignore your health."},
+  {"id": 710, "chapter": "Chapter 7", "word": "aim", "pos": "Verb", "meaning": "To point a weapon or object at something.", "es": "apuntar", "bookQuote": "Katniss takes a moment to aim at the target.", "practiceQuote": "Aim the camera at the mountain."},
+  {"id": 801, "chapter": "Chapter 8", "word": "angry", "pos": "Adjective", "meaning": "Feeling strong annoyance.", "es": "enojado, molesto", "bookQuote": "Katniss is still angry about the training session.", "practiceQuote": "She was angry with her friend."},
+  {"id": 802, "chapter": "Chapter 8", "word": "punish", "pos": "Verb", "meaning": "To make someone suffer because they did something wrong.", "es": "castigar", "bookQuote": "Katniss fears the Capitol will punish her family.", "practiceQuote": "Parents should not punish children harshly."},
+  {"id": 803, "chapter": "Chapter 8", "word": "door", "pos": "Noun", "meaning": "The thing you open to enter or leave a room.", "es": "puerta", "bookQuote": "Katniss locks herself behind the door of her room.", "practiceQuote": "Please close the door."},
+  {"id": 804, "chapter": "Chapter 8", "word": "apologize", "pos": "Verb", "meaning": "To say you are sorry.", "es": "disculparse", "bookQuote": "Katniss does not want to apologize to Effie.", "practiceQuote": "I want to apologize for being late."},
+  {"id": 805, "chapter": "Chapter 8", "word": "dinner", "pos": "Noun", "meaning": "The main meal of the evening.", "es": "cena", "bookQuote": "They discuss the training scores around dinner.", "practiceQuote": "We have dinner at eight."},
+  {"id": 806, "chapter": "Chapter 8", "word": "laugh", "pos": "Verb", "meaning": "To make sounds that show you think something is funny.", "es": "reír", "bookQuote": "Haymitch begins to laugh when he hears about the apple.", "practiceQuote": "The movie made us laugh."},
+  {"id": 807, "chapter": "Chapter 8", "word": "announce", "pos": "Verb", "meaning": "To tell people something officially.", "es": "anunciar", "bookQuote": "The television will announce each tribute's score.", "practiceQuote": "They will announce the winner tomorrow."},
+  {"id": 808, "chapter": "Chapter 8", "word": "average", "pos": "Adjective", "meaning": "Normal; neither very good nor very bad.", "es": "promedio, regular", "bookQuote": "A score in the middle is only average.", "practiceQuote": "My grades were average this term."},
+  {"id": 809, "chapter": "Chapter 8", "word": "soup", "pos": "Noun", "meaning": "A liquid food made with vegetables or meat.", "es": "sopa", "bookQuote": "Soup is one of the dishes Katniss eats in the Capitol.", "practiceQuote": "This soup is too hot."},
+  {"id": 810, "chapter": "Chapter 8", "word": "separately", "pos": "Adverb", "meaning": "Not together; one at a time.", "es": "por separado", "bookQuote": "Peeta asks to be coached separately.", "practiceQuote": "We paid for our meals separately."},
+  {"id": 901, "chapter": "Chapter 9", "word": "betrayal", "pos": "Noun", "meaning": "The act of breaking someone's trust.", "es": "traición", "bookQuote": "At first, Katniss feels Peeta's choice is a betrayal.", "practiceQuote": "Telling her secret was a betrayal."},
+  {"id": 902, "chapter": "Chapter 9", "word": "trust", "pos": "Verb", "meaning": "To believe that someone is honest and will not hurt you.", "es": "confiar", "bookQuote": "Katniss decides she cannot trust Peeta.", "practiceQuote": "I trust my best friend."},
+  {"id": 903, "chapter": "Chapter 9", "word": "interview", "pos": "Noun", "meaning": "A meeting where someone is asked questions, often on TV.", "es": "entrevista", "bookQuote": "Each tribute has a short interview with Caesar Flickerman.", "practiceQuote": "I have a job interview on Friday."},
+  {"id": 904, "chapter": "Chapter 9", "word": "heel", "pos": "Noun", "meaning": "The raised part under the back of a shoe.", "es": "tacón", "bookQuote": "Effie teaches Katniss to walk in high heels.", "practiceQuote": "She can't run in heels."},
+  {"id": 905, "chapter": "Chapter 9", "word": "audience", "pos": "Noun", "meaning": "The people who watch or listen to a show.", "es": "público, audiencia", "bookQuote": "Katniss must make the audience like her.", "practiceQuote": "The audience clapped for a long time."},
+  {"id": 906, "chapter": "Chapter 9", "word": "sullen", "pos": "Adjective", "meaning": "Silent, serious, and in a bad mood.", "es": "hosco, malhumorado", "bookQuote": "Haymitch says Katniss seems sullen and hostile.", "practiceQuote": "The boy gave a sullen answer."},
+  {"id": 907, "chapter": "Chapter 9", "word": "gown", "pos": "Noun", "meaning": "A long, formal dress.", "es": "vestido de gala", "bookQuote": "Cinna dresses Katniss in a gown covered with jewels.", "practiceQuote": "She wore a white gown to the ceremony."},
+  {"id": 908, "chapter": "Chapter 9", "word": "twirl", "pos": "Verb", "meaning": "To turn around quickly in circles.", "es": "girar, dar vueltas", "bookQuote": "Katniss twirls to show how her dress shines.", "practiceQuote": "The dancer began to twirl."},
+  {"id": 909, "chapter": "Chapter 9", "word": "crush", "pos": "Noun", "meaning": "A strong romantic feeling for someone, often secret.", "es": "enamoramiento", "bookQuote": "Peeta says he has had a crush on a girl for years.", "practiceQuote": "He has a crush on a classmate."},
+  {"id": 910, "chapter": "Chapter 9", "word": "jewel", "pos": "Noun", "meaning": "A precious stone.", "es": "joya, gema", "bookQuote": "Her dress is covered with jewels that catch the light.", "practiceQuote": "The crown had a red jewel."},
+  {"id": 1001, "chapter": "Chapter 10", "word": "wind", "pos": "Noun", "meaning": "Moving air.", "es": "viento", "bookQuote": "The wind is strong on the roof.", "practiceQuote": "The wind blew my hat away."},
+  {"id": 1002, "chapter": "Chapter 10", "word": "hovercraft", "pos": "Noun", "meaning": "A flying vehicle used in the story.", "es": "aerodeslizador", "bookQuote": "A hovercraft takes the tributes to the arena.", "practiceQuote": "In the movie, a hovercraft lands in the field."},
+  {"id": 1003, "chapter": "Chapter 10", "word": "piece", "pos": "Noun", "meaning": "A part of something; also a small object in a game.", "es": "pieza, trozo", "bookQuote": "Peeta does not want to be just a piece in the Capitol's games.", "practiceQuote": "Would you like a piece of cake?"},
+  {"id": 1004, "chapter": "Chapter 10", "word": "tracker", "pos": "Noun", "meaning": "A small device that shows where someone is.", "es": "rastreador", "bookQuote": "A tracker is injected into Katniss's arm.", "practiceQuote": "The company puts a tracker on each truck."},
+  {"id": 1005, "chapter": "Chapter 10", "word": "arm", "pos": "Noun", "meaning": "The part of the body between the shoulder and the hand.", "es": "brazo", "bookQuote": "Katniss feels a sharp pain in her arm.", "practiceQuote": "He broke his arm playing football."},
+  {"id": 1006, "chapter": "Chapter 10", "word": "clothes", "pos": "Noun", "meaning": "Things you wear on your body.", "es": "ropa", "bookQuote": "The tributes receive special clothes for the arena.", "practiceQuote": "I need to wash my clothes."},
+  {"id": 1007, "chapter": "Chapter 10", "word": "jacket", "pos": "Noun", "meaning": "A short coat.", "es": "casaca, chaqueta", "bookQuote": "The jacket helps to keep body heat during cold nights.", "practiceQuote": "Take a jacket because it is cold."},
+  {"id": 1008, "chapter": "Chapter 10", "word": "boots", "pos": "Noun", "meaning": "Strong shoes that cover your feet and ankles.", "es": "botas", "bookQuote": "Katniss is glad her boots are good for running.", "practiceQuote": "I need new boots for the hike."},
+  {"id": 1009, "chapter": "Chapter 10", "word": "tube", "pos": "Noun", "meaning": "A long, hollow pipe.", "es": "tubo", "bookQuote": "Katniss steps into the glass tube that will lift her into the arena.", "practiceQuote": "The water goes through a rubber tube."},
+  {"id": 1010, "chapter": "Chapter 10", "word": "metal", "pos": "Noun", "meaning": "A hard, strong material such as iron or steel.", "es": "metal", "bookQuote": "Katniss rises into the arena on a metal plate.", "practiceQuote": "The box is made of metal."},
+  {"id": 1101, "chapter": "Chapter 11", "word": "gong", "pos": "Noun", "meaning": "A metal disk that makes a loud sound when hit.", "es": "gong", "bookQuote": "The tributes must wait for the gong.", "practiceQuote": "He hit the gong to call everyone to dinner."},
+  {"id": 1102, "chapter": "Chapter 11", "word": "backpack", "pos": "Noun", "meaning": "A bag that you carry on your back.", "es": "mochila", "bookQuote": "Katniss fights for an orange backpack.", "practiceQuote": "My backpack is full of books."},
+  {"id": 1103, "chapter": "Chapter 11", "word": "blood", "pos": "Noun", "meaning": "The red liquid inside your body.", "es": "sangre", "bookQuote": "A boy's blood splashes onto Katniss.", "practiceQuote": "The test needs a little blood."},
+  {"id": 1104, "chapter": "Chapter 11", "word": "throw", "pos": "Verb", "meaning": "To send something through the air with your hand.", "es": "lanzar, arrojar", "bookQuote": "The girl from District 2 throws a knife at Katniss.", "practiceQuote": "Throw me the ball."},
+  {"id": 1105, "chapter": "Chapter 11", "word": "thirsty", "pos": "Adjective", "meaning": "Needing to drink.", "es": "sediento, con sed", "bookQuote": "Katniss becomes very thirsty as she walks.", "practiceQuote": "Salty food makes me thirsty."},
+  {"id": 1106, "chapter": "Chapter 11", "word": "sleeping bag", "pos": "Noun", "meaning": "A warm bag you sleep inside when camping.", "es": "saco de dormir", "bookQuote": "Katniss finds that her backpack and sleeping bag are very useful.", "practiceQuote": "Bring your sleeping bag to the camp."},
+  {"id": 1107, "chapter": "Chapter 11", "word": "belt", "pos": "Noun", "meaning": "A long band worn around the waist.", "es": "cinturón, correa", "bookQuote": "Katniss uses a belt to tie herself to a tree.", "practiceQuote": "This belt is too big for me."},
+  {"id": 1108, "chapter": "Chapter 11", "word": "branch", "pos": "Noun", "meaning": "A part of a tree that grows out from the trunk.", "es": "rama", "bookQuote": "She sleeps on a strong branch.", "practiceQuote": "A bird sat on the branch."},
+  {"id": 1109, "chapter": "Chapter 11", "word": "cannon", "pos": "Noun", "meaning": "A very large gun; here, its sound announces a death.", "es": "cañón", "bookQuote": "Each cannon shot means that a tribute has died.", "practiceQuote": "The old castle has a cannon."},
+  {"id": 1110, "chapter": "Chapter 11", "word": "torch", "pos": "Noun", "meaning": "A stick with fire at one end, used for light.", "es": "antorcha", "bookQuote": "The career tributes carry torches at night.", "practiceQuote": "They lit a torch inside the cave."},
+  {"id": 1201, "chapter": "Chapter 12", "word": "fire", "pos": "Noun", "meaning": "Flames that produce heat and light.", "es": "fuego, fogata", "bookQuote": "A girl lights a fire that puts her in danger.", "practiceQuote": "We sat around the fire."},
+  {"id": 1202, "chapter": "Chapter 12", "word": "pack", "pos": "Noun", "meaning": "A group of animals or people that hunt together.", "es": "manada, grupo", "bookQuote": "The strongest tributes hunt in a pack.", "practiceQuote": "A pack of wolves lives in the forest."},
+  {"id": 1203, "chapter": "Chapter 12", "word": "dry", "pos": "Adjective", "meaning": "Without water.", "es": "seco", "bookQuote": "Katniss searches through dry land for water.", "practiceQuote": "The soil is very dry."},
+  {"id": 1204, "chapter": "Chapter 12", "word": "iodine", "pos": "Noun", "meaning": "A chemical that can be used to clean water.", "es": "yodo", "bookQuote": "Katniss uses iodine to make water safe.", "practiceQuote": "The nurse put iodine on the cut."},
+  {"id": 1205, "chapter": "Chapter 12", "word": "bottle", "pos": "Noun", "meaning": "A container for liquids with a narrow top.", "es": "botella", "bookQuote": "Katniss has an empty bottle and needs to fill it.", "practiceQuote": "I carry a bottle of water."},
+  {"id": 1206, "chapter": "Chapter 12", "word": "mud", "pos": "Noun", "meaning": "Soft, wet earth.", "es": "barro, lodo", "bookQuote": "Finding mud tells Katniss that water is near.", "practiceQuote": "My shoes are covered in mud."},
+  {"id": 1207, "chapter": "Chapter 12", "word": "purify", "pos": "Verb", "meaning": "To make something clean by removing harmful things.", "es": "purificar", "bookQuote": "Katniss waits for the iodine to purify the water.", "practiceQuote": "This filter can purify water."},
+  {"id": 1208, "chapter": "Chapter 12", "word": "crawl", "pos": "Verb", "meaning": "To move on your hands and knees.", "es": "gatear, arrastrarse", "bookQuote": "Katniss has to crawl toward the pond.", "practiceQuote": "Babies crawl before they walk."},
+  {"id": 1209, "chapter": "Chapter 12", "word": "pond", "pos": "Noun", "meaning": "A small area of still water.", "es": "estanque, laguna pequeña", "bookQuote": "The pond saves her life.", "practiceQuote": "There are ducks in the pond."},
+  {"id": 1210, "chapter": "Chapter 12", "word": "sip", "pos": "Noun", "meaning": "A very small drink.", "es": "sorbo", "bookQuote": "Katniss takes one careful sip at a time.", "practiceQuote": "Have a sip of my juice."},
+  {"id": 1301, "chapter": "Chapter 13", "word": "smoke", "pos": "Noun", "meaning": "The grey or black cloud produced by something burning.", "es": "humo", "bookQuote": "Thick smoke wakes Katniss.", "practiceQuote": "The smoke made my eyes hurt."},
+  {"id": 1302, "chapter": "Chapter 13", "word": "wall", "pos": "Noun", "meaning": "A tall, flat barrier or surface.", "es": "pared, muro", "bookQuote": "A wall of fire moves toward her.", "practiceQuote": "There is a picture on the wall."},
+  {"id": 1303, "chapter": "Chapter 13", "word": "cough", "pos": "Verb", "meaning": "To force air out of your throat with a sudden noise.", "es": "toser", "bookQuote": "The smoke makes Katniss cough.", "practiceQuote": "I cough a lot when I have a cold."},
+  {"id": 1304, "chapter": "Chapter 13", "word": "flee", "pos": "Verb", "meaning": "To run away from danger.", "es": "huir", "bookQuote": "Animals and tributes flee from the fire.", "practiceQuote": "Families had to flee the flood."},
+  {"id": 1305, "chapter": "Chapter 13", "word": "fireball", "pos": "Noun", "meaning": "A ball of fire.", "es": "bola de fuego", "bookQuote": "The Gamemakers shoot fireballs at her.", "practiceQuote": "The explosion made a huge fireball."},
+  {"id": 1306, "chapter": "Chapter 13", "word": "calf", "pos": "Noun", "meaning": "The back part of your leg below the knee.", "es": "pantorrilla", "bookQuote": "A fireball burns Katniss's calf.", "practiceQuote": "I have a pain in my calf after running."},
+  {"id": 1307, "chapter": "Chapter 13", "word": "heat", "pos": "Noun", "meaning": "The quality of being hot.", "es": "calor", "bookQuote": "The heat of the fire is terrible.", "practiceQuote": "I can't stand the summer heat."},
+  {"id": 1308, "chapter": "Chapter 13", "word": "pool", "pos": "Noun", "meaning": "A small area of water.", "es": "charco, poza", "bookQuote": "She rests her injured body in a pool.", "practiceQuote": "The children played in a rock pool."},
+  {"id": 1309, "chapter": "Chapter 13", "word": "hiss", "pos": "Verb", "meaning": "To make a long sound like the letter S.", "es": "sisear, silbar", "bookQuote": "Katniss hears something hiss in the air before the next attack.", "practiceQuote": "Snakes hiss when they are scared."},
+  {"id": 1310, "chapter": "Chapter 13", "word": "trunk", "pos": "Noun", "meaning": "The thick main stem of a tree.", "es": "tronco", "bookQuote": "A fireball passes close to a tree trunk.", "practiceQuote": "The trunk of that tree is huge."},
+  {"id": 1401, "chapter": "Chapter 14", "word": "nest", "pos": "Noun", "meaning": "A home built by birds or insects.", "es": "nido, avispero", "bookQuote": "Rue points to a nest above Katniss.", "practiceQuote": "There is a bird's nest on the roof."},
+  {"id": 1402, "chapter": "Chapter 14", "word": "wasp", "pos": "Noun", "meaning": "A flying insect with black and yellow stripes that can sting.", "es": "avispa", "bookQuote": "Tracker jackers are dangerous wasps made by the Capitol.", "practiceQuote": "A wasp flew into the kitchen."},
+  {"id": 1403, "chapter": "Chapter 14", "word": "saw", "pos": "Verb", "meaning": "To cut something with a tool that has sharp teeth.", "es": "serruchar, cortar con sierra", "bookQuote": "Katniss begins to saw the branch that holds the nest.", "practiceQuote": "He had to saw the wood in half."},
+  {"id": 1404, "chapter": "Chapter 14", "word": "medicine", "pos": "Noun", "meaning": "A substance used to treat illness or injury.", "es": "medicina", "bookQuote": "A sponsor sends medicine for her burns.", "practiceQuote": "Take this medicine after lunch."},
+  {"id": 1405, "chapter": "Chapter 14", "word": "parachute", "pos": "Noun", "meaning": "A piece of cloth that helps something fall slowly.", "es": "paracaídas", "bookQuote": "The gift arrives on a silver parachute.", "practiceQuote": "The soldier opened his parachute."},
+  {"id": 1406, "chapter": "Chapter 14", "word": "pain", "pos": "Noun", "meaning": "The feeling you have when something hurts.", "es": "dolor", "bookQuote": "Katniss is still in pain from her burn.", "practiceQuote": "I felt a pain in my back."},
+  {"id": 1407, "chapter": "Chapter 14", "word": "silver", "pos": "Adjective", "meaning": "Having a shiny grey-white color.", "es": "plateado", "bookQuote": "The medicine arrives with a silver parachute.", "practiceQuote": "She wore silver earrings."},
+  {"id": 1408, "chapter": "Chapter 14", "word": "swell", "pos": "Verb", "meaning": "To become bigger, usually because of injury.", "es": "hincharse", "bookQuote": "The stings make parts of her body swell.", "practiceQuote": "My ankle began to swell."},
+  {"id": 1409, "chapter": "Chapter 14", "word": "drop", "pos": "Verb", "meaning": "To let something fall.", "es": "dejar caer, soltar", "bookQuote": "The branch drops the nest onto the careers' camp.", "practiceQuote": "Be careful not to drop your phone."},
+  {"id": 1410, "chapter": "Chapter 14", "word": "hum", "pos": "Verb", "meaning": "To make a low, continuous sound.", "es": "zumbar, tararear", "bookQuote": "The wasps hum softly inside their nest.", "practiceQuote": "The fridge began to hum."},
+  {"id": 1501, "chapter": "Chapter 15", "word": "nightmare", "pos": "Noun", "meaning": "A very frightening dream.", "es": "pesadilla", "bookQuote": "The venom gives Katniss terrible nightmares.", "practiceQuote": "I had a nightmare last night."},
+  {"id": 1502, "chapter": "Chapter 15", "word": "wake", "pos": "Verb", "meaning": "To stop sleeping.", "es": "despertar", "bookQuote": "Katniss wakes up days after the attack.", "practiceQuote": "I wake up at six every day."},
+  {"id": 1503, "chapter": "Chapter 15", "word": "berry", "pos": "Noun", "meaning": "A small, soft fruit.", "es": "baya", "bookQuote": "Rue knows which berries are safe to eat.", "practiceQuote": "These berries are sweet."},
+  {"id": 1504, "chapter": "Chapter 15", "word": "share", "pos": "Verb", "meaning": "To give part of something to others.", "es": "compartir", "bookQuote": "Katniss and Rue share their food.", "practiceQuote": "Let's share the pizza."},
+  {"id": 1505, "chapter": "Chapter 15", "word": "meal", "pos": "Noun", "meaning": "The food you eat at one time.", "es": "comida", "bookQuote": "The two girls enjoy a good meal together.", "practiceQuote": "Breakfast is my favorite meal."},
+  {"id": 1506, "chapter": "Chapter 15", "word": "matches", "pos": "Noun", "meaning": "Small sticks used to start a fire.", "es": "fósforos", "bookQuote": "Rue and Katniss compare supplies such as matches.", "practiceQuote": "We need matches to light the candle."},
+  {"id": 1507, "chapter": "Chapter 15", "word": "glasses", "pos": "Noun", "meaning": "Special lenses worn over the eyes.", "es": "lentes, gafas", "bookQuote": "Katniss discovers that her glasses let her see in the dark.", "practiceQuote": "I can't find my glasses."},
+  {"id": 1508, "chapter": "Chapter 15", "word": "sock", "pos": "Noun", "meaning": "Clothing that covers your foot.", "es": "media, calcetín", "bookQuote": "Rue shows Katniss the extra socks she uses on her hands.", "practiceQuote": "My sock has a hole."},
+  {"id": 1509, "chapter": "Chapter 15", "word": "supplies", "pos": "Noun", "meaning": "Things such as food and equipment that you need.", "es": "provisiones, suministros", "bookQuote": "The careers have far more supplies than anyone else.", "practiceQuote": "We bought school supplies."},
+  {"id": 1510, "chapter": "Chapter 15", "word": "protect", "pos": "Verb", "meaning": "To keep someone or something safe.", "es": "proteger", "bookQuote": "Katniss wants to protect Rue.", "practiceQuote": "Sunscreen helps protect your skin."},
+  {"id": 1601, "chapter": "Chapter 16", "word": "plan", "pos": "Noun", "meaning": "An idea about how to do something.", "es": "plan", "bookQuote": "Katniss and Rue make a plan to attack the supplies.", "practiceQuote": "Do you have a plan for the weekend?"},
+  {"id": 1602, "chapter": "Chapter 16", "word": "distract", "pos": "Verb", "meaning": "To take someone's attention away from something.", "es": "distraer", "bookQuote": "The smoke is meant to distract the careers.", "practiceQuote": "Loud music can distract me."},
+  {"id": 1603, "chapter": "Chapter 16", "word": "signal", "pos": "Noun", "meaning": "A sound or action that gives a message.", "es": "señal", "bookQuote": "Rue's four-note song is a signal that she is safe.", "practiceQuote": "Wait for my signal."},
+  {"id": 1604, "chapter": "Chapter 16", "word": "wood", "pos": "Noun", "meaning": "The material that trees are made of.", "es": "madera, leña", "bookQuote": "Rue and Katniss collect green wood to make smoke.", "practiceQuote": "The table is made of wood."},
+  {"id": 1605, "chapter": "Chapter 16", "word": "orchard", "pos": "Noun", "meaning": "A field where fruit trees grow.", "es": "huerto de frutales", "bookQuote": "Rue works in the orchards of District 11.", "practiceQuote": "We picked apples in the orchard."},
+  {"id": 1606, "chapter": "Chapter 16", "word": "pile", "pos": "Noun", "meaning": "Many things placed on top of each other.", "es": "montón, pila", "bookQuote": "The food is arranged in a large pile.", "practiceQuote": "There is a pile of clothes on the chair."},
+  {"id": 1607, "chapter": "Chapter 16", "word": "guard", "pos": "Verb", "meaning": "To watch and protect something.", "es": "vigilar, custodiar", "bookQuote": "One boy stays to guard the supplies.", "practiceQuote": "Two dogs guard the house."},
+  {"id": 1608, "chapter": "Chapter 16", "word": "mine", "pos": "Noun", "meaning": "A bomb hidden in the ground.", "es": "mina explosiva", "bookQuote": "Katniss suspects that mines protect the food.", "practiceQuote": "Old mines are still dangerous after a war."},
+  {"id": 1609, "chapter": "Chapter 16", "word": "explode", "pos": "Verb", "meaning": "To burst suddenly with great force.", "es": "explotar", "bookQuote": "The supplies explode when the apples fall.", "practiceQuote": "The balloon may explode in the heat."},
+  {"id": 1610, "chapter": "Chapter 16", "word": "explosion", "pos": "Noun", "meaning": "A sudden, violent burst with a loud noise.", "es": "explosión", "bookQuote": "Katniss and Rue plan to cause an explosion at the supplies.", "practiceQuote": "The explosion was heard far away."},
+  {"id": 1701, "chapter": "Chapter 17", "word": "blast", "pos": "Noun", "meaning": "A powerful explosion.", "es": "explosión, onda expansiva", "bookQuote": "The blast throws Katniss to the ground.", "practiceQuote": "The blast broke all the windows."},
+  {"id": 1702, "chapter": "Chapter 17", "word": "ear", "pos": "Noun", "meaning": "The part of the body used for hearing.", "es": "oído, oreja", "bookQuote": "Blood comes from her injured ear.", "practiceQuote": "My ear hurts."},
+  {"id": 1703, "chapter": "Chapter 17", "word": "wreckage", "pos": "Noun", "meaning": "The broken parts left after something is destroyed.", "es": "restos, escombros", "bookQuote": "The careers return and find only smoking wreckage.", "practiceQuote": "Workers removed the wreckage of the car."},
+  {"id": 1704, "chapter": "Chapter 17", "word": "mess", "pos": "Noun", "meaning": "A situation or place that is dirty or in disorder.", "es": "desastre, desorden", "bookQuote": "Cato looks at the mess left by the explosion.", "practiceQuote": "My room is a mess."},
+  {"id": 1705, "chapter": "Chapter 17", "word": "neck", "pos": "Noun", "meaning": "The part of the body between the head and shoulders.", "es": "cuello", "bookQuote": "In his rage, Cato breaks the boy's neck.", "practiceQuote": "I have a stiff neck."},
+  {"id": 1706, "chapter": "Chapter 17", "word": "hideout", "pos": "Noun", "meaning": "A secret place where you can hide.", "es": "escondite", "bookQuote": "Katniss goes to a hideout to rest and watch.", "practiceQuote": "The children built a secret hideout."},
+  {"id": 1707, "chapter": "Chapter 17", "word": "wait", "pos": "Verb", "meaning": "To stay until something happens.", "es": "esperar", "bookQuote": "Katniss has to wait quietly until the careers leave.", "practiceQuote": "Please wait for me."},
+  {"id": 1708, "chapter": "Chapter 17", "word": "balance", "pos": "Noun", "meaning": "The ability to stay steady without falling.", "es": "equilibrio", "bookQuote": "Her ear injury affects her balance.", "practiceQuote": "Yoga improves your balance."},
+  {"id": 1709, "chapter": "Chapter 17", "word": "worried", "pos": "Adjective", "meaning": "Feeling anxious about something.", "es": "preocupado", "bookQuote": "Katniss is worried because Rue has not returned.", "practiceQuote": "My mother is worried about me."},
+  {"id": 1710, "chapter": "Chapter 17", "word": "search", "pos": "Verb", "meaning": "To look carefully for someone or something.", "es": "buscar", "bookQuote": "Katniss goes to search for Rue.", "practiceQuote": "We searched the house for the keys."},
+  {"id": 1801, "chapter": "Chapter 18", "word": "net", "pos": "Noun", "meaning": "Material made of crossed threads, used to catch things.", "es": "red", "bookQuote": "Katniss finds Rue trapped in a net.", "practiceQuote": "The fisherman threw his net."},
+  {"id": 1802, "chapter": "Chapter 18", "word": "flower", "pos": "Noun", "meaning": "The colorful part of a plant.", "es": "flor", "bookQuote": "Katniss places a flower in Rue's hair.", "practiceQuote": "He gave her a flower."},
+  {"id": 1803, "chapter": "Chapter 18", "word": "tear", "pos": "Noun", "meaning": "A drop of water that comes from your eye.", "es": "lágrima", "bookQuote": "Katniss sheds a tear for her friend.", "practiceQuote": "A tear ran down her face."},
+  {"id": 1804, "chapter": "Chapter 18", "word": "sing", "pos": "Verb", "meaning": "To make music with your voice.", "es": "cantar", "bookQuote": "Rue asks Katniss to sing to her.", "practiceQuote": "I like to sing in the shower."},
+  {"id": 1805, "chapter": "Chapter 18", "word": "lullaby", "pos": "Noun", "meaning": "A soft song that helps a child sleep.", "es": "canción de cuna", "bookQuote": "Katniss sings a gentle lullaby.", "practiceQuote": "My grandmother sang me a lullaby."},
+  {"id": 1806, "chapter": "Chapter 18", "word": "wildflower", "pos": "Noun", "meaning": "A flower that grows naturally.", "es": "flor silvestre", "bookQuote": "Katniss covers Rue's body with wildflowers.", "practiceQuote": "The hills are full of wildflowers."},
+  {"id": 1807, "chapter": "Chapter 18", "word": "chest", "pos": "Noun", "meaning": "The front part of the body between the neck and stomach.", "es": "pecho", "bookQuote": "Katniss's chest hurts with sadness.", "practiceQuote": "He felt a pain in his chest."},
+  {"id": 1808, "chapter": "Chapter 18", "word": "gift", "pos": "Noun", "meaning": "Something given to someone without payment.", "es": "regalo, obsequio", "bookQuote": "District 11 sends Katniss a gift of bread.", "practiceQuote": "Thank you for the gift."},
+  {"id": 1809, "chapter": "Chapter 18", "word": "loaf", "pos": "Noun", "meaning": "A whole piece of baked bread.", "es": "hogaza, un pan entero", "bookQuote": "The loaf comes from Rue's district.", "practiceQuote": "We bought a loaf of bread."},
+  {"id": 1810, "chapter": "Chapter 18", "word": "thank", "pos": "Verb", "meaning": "To tell someone you are grateful.", "es": "agradecer", "bookQuote": "Katniss wants to thank the people of District 11.", "practiceQuote": "I want to thank you for your help."},
+  {"id": 1901, "chapter": "Chapter 19", "word": "rule", "pos": "Noun", "meaning": "An official instruction about what you can do.", "es": "regla", "bookQuote": "A surprising rule means that district partners can now win together.", "practiceQuote": "It's against the rules to eat here."},
+  {"id": 1902, "chapter": "Chapter 19", "word": "bank", "pos": "Noun", "meaning": "The land along the side of a river.", "es": "orilla", "bookQuote": "Katniss finally finds Peeta by the bank, almost invisible.", "practiceQuote": "We had a picnic on the river bank."},
+  {"id": 1903, "chapter": "Chapter 19", "word": "gentle", "pos": "Adjective", "meaning": "Kind, calm, and careful.", "es": "suave, delicado", "bookQuote": "Katniss tries to be gentle while she cleans Peeta.", "practiceQuote": "Be gentle with the baby."},
+  {"id": 1904, "chapter": "Chapter 19", "word": "stream", "pos": "Noun", "meaning": "A small river.", "es": "arroyo", "bookQuote": "She knows Peeta would stay near a stream.", "practiceQuote": "The water in the stream is cold."},
+  {"id": 1905, "chapter": "Chapter 19", "word": "rock", "pos": "Noun", "meaning": "A large piece of stone.", "es": "roca", "bookQuote": "There are large rocks along the water.", "practiceQuote": "We sat on a rock to rest."},
+  {"id": 1906, "chapter": "Chapter 19", "word": "disguise", "pos": "Noun", "meaning": "Something that changes how you look so people don't recognize you.", "es": "disfraz, camuflaje", "bookQuote": "Peeta's disguise makes him look like part of the riverbank.", "practiceQuote": "He wore glasses as a disguise."},
+  {"id": 1907, "chapter": "Chapter 19", "word": "camouflage", "pos": "Verb", "meaning": "To hide something by making it look like its surroundings.", "es": "camuflar", "bookQuote": "Peeta used mud and plants to camouflage his body.", "practiceQuote": "Some animals camouflage themselves."},
+  {"id": 1908, "chapter": "Chapter 19", "word": "swollen", "pos": "Adjective", "meaning": "Bigger than normal because of injury or illness.", "es": "hinchado", "bookQuote": "Peeta's injured leg is swollen.", "practiceQuote": "My eye is swollen."},
+  {"id": 1909, "chapter": "Chapter 19", "word": "leg", "pos": "Noun", "meaning": "The part of the body used for walking.", "es": "pierna", "bookQuote": "He has a deep cut in his leg.", "practiceQuote": "My leg hurts after the race."},
+  {"id": 1910, "chapter": "Chapter 19", "word": "infection", "pos": "Noun", "meaning": "A disease caused by bacteria or viruses.", "es": "infección", "bookQuote": "The infection in Peeta's wound is serious.", "practiceQuote": "The doctor gave me pills for an ear infection."},
+  {"id": 1911, "chapter": "Chapter 19", "word": "pus", "pos": "Noun", "meaning": "Thick yellow liquid in an infected wound.", "es": "pus", "bookQuote": "Katniss sees pus coming from the cut.", "practiceQuote": "There was pus around the cut."},
+  {"id": 1912, "chapter": "Chapter 19", "word": "fever", "pos": "Noun", "meaning": "A body temperature that is higher than normal.", "es": "fiebre", "bookQuote": "Peeta has a high fever.", "practiceQuote": "The child has a fever."},
+  {"id": 1913, "chapter": "Chapter 19", "word": "cave", "pos": "Noun", "meaning": "A large hole in a hill or under the ground.", "es": "cueva", "bookQuote": "Katniss moves Peeta into a small cave.", "practiceQuote": "Bats live in the cave."},
+  {"id": 1914, "chapter": "Chapter 19", "word": "kiss", "pos": "Verb", "meaning": "To touch someone with your lips.", "es": "besar", "bookQuote": "Katniss decides to kiss Peeta, partly for the audience.", "practiceQuote": "The mother kissed her baby."},
+  {"id": 2001, "chapter": "Chapter 20", "word": "broth", "pos": "Noun", "meaning": "A thin soup made from boiled meat or vegetables.", "es": "caldo", "bookQuote": "A sponsor sends a pot of warm broth.", "practiceQuote": "Chicken broth is good when you are sick."},
+  {"id": 2002, "chapter": "Chapter 20", "word": "pot", "pos": "Noun", "meaning": "A round container used for cooking.", "es": "olla", "bookQuote": "The pot arrives by parachute.", "practiceQuote": "Put the pot on the stove."},
+  {"id": 2003, "chapter": "Chapter 20", "word": "spoonful", "pos": "Noun", "meaning": "The amount of food that fits in a spoon.", "es": "cucharada", "bookQuote": "Katniss gives Peeta the broth one spoonful at a time.", "practiceQuote": "Add a spoonful of sugar."},
+  {"id": 2004, "chapter": "Chapter 20", "word": "swallow", "pos": "Verb", "meaning": "To make food or drink go down your throat.", "es": "tragar", "bookQuote": "Peeta finds it hard to swallow.", "practiceQuote": "My throat hurts when I swallow."},
+  {"id": 2005, "chapter": "Chapter 20", "word": "cheek", "pos": "Noun", "meaning": "The soft side of your face below your eye.", "es": "mejilla", "bookQuote": "Katniss touches Peeta's hot cheek.", "practiceQuote": "She kissed me on the cheek."},
+  {"id": 2006, "chapter": "Chapter 20", "word": "sponsor", "pos": "Noun", "meaning": "A person or company that gives money or gifts to support someone.", "es": "patrocinador", "bookQuote": "Katniss understands that sponsors like their love story.", "practiceQuote": "Our team needs a sponsor."},
+  {"id": 2007, "chapter": "Chapter 20", "word": "goat", "pos": "Noun", "meaning": "A farm animal with horns that gives milk.", "es": "cabra", "bookQuote": "Katniss tells how she got a goat for Prim.", "practiceQuote": "The goat gives fresh milk."},
+  {"id": 2008, "chapter": "Chapter 20", "word": "butcher", "pos": "Noun", "meaning": "A person who cuts and sells meat.", "es": "carnicero", "bookQuote": "The butcher's wife wanted to buy the animal.", "practiceQuote": "We buy meat from the local butcher."},
+  {"id": 2009, "chapter": "Chapter 20", "word": "ribbon", "pos": "Noun", "meaning": "A long, narrow piece of cloth used for decoration.", "es": "cinta, lazo", "bookQuote": "Prim tied a pink ribbon on the goat.", "practiceQuote": "She wore a red ribbon in her hair."},
+  {"id": 2010, "chapter": "Chapter 20", "word": "feast", "pos": "Noun", "meaning": "A large, special meal; here, an event where tributes can get needed items.", "es": "banquete, festín", "bookQuote": "The Capitol invites the tributes to a feast.", "practiceQuote": "The wedding ended with a feast."},
+  {"id": 2011, "chapter": "Chapter 20", "word": "syrup", "pos": "Noun", "meaning": "A thick, sweet liquid.", "es": "jarabe, almíbar", "bookQuote": "A sponsor sends sleep syrup.", "practiceQuote": "I take a cough syrup at night."},
+  {"id": 2012, "chapter": "Chapter 20", "word": "mash", "pos": "Verb", "meaning": "To crush food until it is soft.", "es": "aplastar, hacer puré", "bookQuote": "Katniss mashes berries to hide the taste of the syrup.", "practiceQuote": "Mash the potatoes with a fork."},
+  {"id": 2013, "chapter": "Chapter 20", "word": "warm", "pos": "Adjective", "meaning": "A little hot, in a pleasant way.", "es": "tibio, cálido", "bookQuote": "The broth is still warm when it arrives.", "practiceQuote": "Drink some warm milk."},
+  {"id": 2014, "chapter": "Chapter 20", "word": "asleep", "pos": "Adjective", "meaning": "Sleeping.", "es": "dormido", "bookQuote": "Peeta soon falls asleep.", "practiceQuote": "The baby is asleep."},
+  {"id": 2101, "chapter": "Chapter 21", "word": "dawn", "pos": "Noun", "meaning": "The time when the sun begins to appear.", "es": "amanecer", "bookQuote": "Katniss waits near the golden horn at dawn.", "practiceQuote": "We left the house at dawn."},
+  {"id": 2102, "chapter": "Chapter 21", "word": "table", "pos": "Noun", "meaning": "A piece of furniture with a flat top.", "es": "mesa", "bookQuote": "A table with backpacks rises from the ground.", "practiceQuote": "Put the keys on the table."},
+  {"id": 2103, "chapter": "Chapter 21", "word": "blade", "pos": "Noun", "meaning": "The flat cutting part of a knife.", "es": "hoja (de cuchillo)", "bookQuote": "Clove holds the blade close to Katniss's face.", "practiceQuote": "Be careful, the blade is sharp."},
+  {"id": 2104, "chapter": "Chapter 21", "word": "forehead", "pos": "Noun", "meaning": "The part of the face above the eyes.", "es": "frente", "bookQuote": "A knife cuts Katniss's forehead.", "practiceQuote": "She kissed him on the forehead."},
+  {"id": 2105, "chapter": "Chapter 21", "word": "slice", "pos": "Verb", "meaning": "To cut something.", "es": "cortar, rebanar", "bookQuote": "Clove's blade slices her skin.", "practiceQuote": "Slice the bread, please."},
+  {"id": 2106, "chapter": "Chapter 21", "word": "weight", "pos": "Noun", "meaning": "How heavy something or someone is.", "es": "peso", "bookQuote": "Katniss cannot move under Clove's weight.", "practiceQuote": "The box has a weight of ten kilos."},
+  {"id": 2107, "chapter": "Chapter 21", "word": "sprint", "pos": "Verb", "meaning": "To run very fast for a short distance.", "es": "correr a toda velocidad", "bookQuote": "Katniss starts to sprint toward the table.", "practiceQuote": "He had to sprint to catch the bus."},
+  {"id": 2108, "chapter": "Chapter 21", "word": "beg", "pos": "Verb", "meaning": "To ask for something in a very serious way.", "es": "suplicar, rogar", "bookQuote": "Clove has to beg for help when Thresh attacks her.", "practiceQuote": "The dog likes to beg for food."},
+  {"id": 2109, "chapter": "Chapter 21", "word": "skull", "pos": "Noun", "meaning": "The bones of the head.", "es": "cráneo", "bookQuote": "Thresh's blow breaks Clove's skull.", "practiceQuote": "The helmet protects your skull."},
+  {"id": 2110, "chapter": "Chapter 21", "word": "spare", "pos": "Verb", "meaning": "To decide not to harm or kill someone.", "es": "perdonar la vida", "bookQuote": "Thresh spares Katniss because she helped Rue.", "practiceQuote": "The king decided to spare the man."},
+  {"id": 2111, "chapter": "Chapter 21", "word": "stagger", "pos": "Verb", "meaning": "To walk in an unsteady way.", "es": "tambalearse", "bookQuote": "Katniss staggers back toward the cave.", "practiceQuote": "He staggered under the heavy bag."},
+  {"id": 2112, "chapter": "Chapter 21", "word": "needle", "pos": "Noun", "meaning": "A thin, sharp metal object used for injections or sewing.", "es": "aguja", "bookQuote": "The backpack contains a needle full of medicine.", "practiceQuote": "I'm afraid of needles."},
+  {"id": 2113, "chapter": "Chapter 21", "word": "flat", "pos": "Adjective", "meaning": "Level and smooth, without hills.", "es": "plano, llano", "bookQuote": "The ground around the golden horn is open and flat.", "practiceQuote": "We need a flat surface to write on."},
+  {"id": 2114, "chapter": "Chapter 21", "word": "fight", "pos": "Verb", "meaning": "To use force against someone.", "es": "pelear, luchar", "bookQuote": "Katniss has to fight Clove near the table.", "practiceQuote": "The two dogs started to fight."},
+  {"id": 2201, "chapter": "Chapter 22", "word": "drum", "pos": "Verb", "meaning": "To make a continuous beating sound.", "es": "tamborilear, repiquetear", "bookQuote": "Rain drums on the rocks of the cave.", "practiceQuote": "His fingers drum on the table."},
+  {"id": 2202, "chapter": "Chapter 22", "word": "bandage", "pos": "Noun", "meaning": "A strip of cloth that covers a wound.", "es": "venda, vendaje", "bookQuote": "Peeta puts a bandage on her head.", "practiceQuote": "Change the bandage every day."},
+  {"id": 2203, "chapter": "Chapter 22", "word": "ache", "pos": "Verb", "meaning": "To feel a continuous pain.", "es": "doler", "bookQuote": "Her head begins to ache.", "practiceQuote": "My back aches after work."},
+  {"id": 2204, "chapter": "Chapter 22", "word": "downpour", "pos": "Noun", "meaning": "A very heavy fall of rain.", "es": "aguacero, chaparrón", "bookQuote": "The downpour keeps them inside.", "practiceQuote": "We got wet in a sudden downpour."},
+  {"id": 2205, "chapter": "Chapter 22", "word": "drip", "pos": "Verb", "meaning": "To fall in small drops.", "es": "gotear", "bookQuote": "Water begins to drip through the rocks of the cave.", "practiceQuote": "The tap continues to drip."},
+  {"id": 2206, "chapter": "Chapter 22", "word": "starving", "pos": "Adjective", "meaning": "Extremely hungry.", "es": "muerto de hambre", "bookQuote": "Both tributes are starving.", "practiceQuote": "I'm starving! Let's eat."},
+  {"id": 2207, "chapter": "Chapter 22", "word": "ration", "pos": "Verb", "meaning": "To allow only a limited amount of something.", "es": "racionar", "bookQuote": "They have to ration their small amount of food.", "practiceQuote": "We had to ration water during the trip."},
+  {"id": 2208, "chapter": "Chapter 22", "word": "braid", "pos": "Noun", "meaning": "Hair made by twisting three parts together.", "es": "trenza", "bookQuote": "Peeta remembers that young Katniss wore braids.", "practiceQuote": "She wears her hair in a braid."},
+  {"id": 2209, "chapter": "Chapter 22", "word": "miner", "pos": "Noun", "meaning": "A person who works in a mine.", "es": "minero", "bookQuote": "Peeta says Katniss's mother married a coal miner.", "practiceQuote": "His grandfather was a miner."},
+  {"id": 2210, "chapter": "Chapter 22", "word": "silent", "pos": "Adjective", "meaning": "Without any sound.", "es": "silencioso, callado", "bookQuote": "Peeta says the birds fell silent when her father sang.", "practiceQuote": "The room was completely silent."},
+  {"id": 2211, "chapter": "Chapter 22", "word": "hole", "pos": "Noun", "meaning": "An opening or empty space in something.", "es": "agujero, hueco", "bookQuote": "Rain comes in through a hole in the roof of the cave.", "practiceQuote": "There is a hole in my sock."},
+  {"id": 2212, "chapter": "Chapter 22", "word": "lean in", "pos": "Phrasal verb", "meaning": "To move your body closer to someone.", "es": "inclinarse (hacia alguien)", "bookQuote": "This time it is Katniss who leans in for a kiss.", "practiceQuote": "Lean in so I can hear you."},
+  {"id": 2213, "chapter": "Chapter 22", "word": "plaid", "pos": "Adjective", "meaning": "Having a pattern of crossed lines and squares.", "es": "a cuadros", "bookQuote": "Peeta remembers little Katniss in a red plaid dress.", "practiceQuote": "He wore a plaid shirt."},
+  {"id": 2214, "chapter": "Chapter 22", "word": "song", "pos": "Noun", "meaning": "Words set to music.", "es": "canción", "bookQuote": "Peeta remembers the song that Katniss sang at school.", "practiceQuote": "This is my favorite song."},
+  {"id": 2301, "chapter": "Chapter 23", "word": "hungry", "pos": "Adjective", "meaning": "Wanting to eat.", "es": "hambriento", "bookQuote": "They are still hungry after so many difficult days.", "practiceQuote": "Are you hungry?"},
+  {"id": 2302, "chapter": "Chapter 23", "word": "stew", "pos": "Noun", "meaning": "A dish of meat and vegetables cooked slowly in liquid.", "es": "guiso, estofado", "bookQuote": "The sponsors send lamb stew.", "practiceQuote": "My mom makes a delicious stew."},
+  {"id": 2303, "chapter": "Chapter 23", "word": "plum", "pos": "Noun", "meaning": "A small, round purple fruit.", "es": "ciruela", "bookQuote": "Katniss loves the stew with dried plums.", "practiceQuote": "This plum is very juicy."},
+  {"id": 2304, "chapter": "Chapter 23", "word": "roll", "pos": "Noun", "meaning": "A small, round piece of bread.", "es": "panecillo", "bookQuote": "The basket includes fresh rolls.", "practiceQuote": "I had a roll with butter."},
+  {"id": 2305, "chapter": "Chapter 23", "word": "taste", "pos": "Verb", "meaning": "To have a particular flavor, or to try food.", "es": "saborear, saber a", "bookQuote": "They enjoy every taste of the food from Haymitch.", "practiceQuote": "This soup tastes great."},
+  {"id": 2306, "chapter": "Chapter 23", "word": "stomach", "pos": "Noun", "meaning": "The organ where food goes after you eat.", "es": "estómago", "bookQuote": "Rich food can upset an empty stomach.", "practiceQuote": "My stomach hurts."},
+  {"id": 2307, "chapter": "Chapter 23", "word": "cheese", "pos": "Noun", "meaning": "A food made from milk.", "es": "queso", "bookQuote": "Katniss wants to save some goat cheese for later.", "practiceQuote": "I like bread with cheese."},
+  {"id": 2308, "chapter": "Chapter 23", "word": "earn", "pos": "Verb", "meaning": "To get something because you work for it.", "es": "ganar(se)", "bookQuote": "Katniss thinks about how to earn more gifts.", "practiceQuote": "She earns a good salary."},
+  {"id": 2309, "chapter": "Chapter 23", "word": "neighbor", "pos": "Noun", "meaning": "A person who lives near you.", "es": "vecino", "bookQuote": "Katniss thinks that after the Games, Peeta would be her neighbor.", "practiceQuote": "Our neighbor is very friendly."},
+  {"id": 2310, "chapter": "Chapter 23", "word": "wealth", "pos": "Noun", "meaning": "A large amount of money or valuable things.", "es": "riqueza", "bookQuote": "The winner returns home to a life of wealth.", "practiceQuote": "The family lost its wealth."},
+  {"id": 2311, "chapter": "Chapter 23", "word": "noise", "pos": "Noun", "meaning": "A loud or unpleasant sound.", "es": "ruido", "bookQuote": "Peeta makes too much noise to hunt with Katniss.", "practiceQuote": "I can't sleep with that noise."},
+  {"id": 2312, "chapter": "Chapter 23", "word": "gather", "pos": "Verb", "meaning": "To collect things from different places.", "es": "recolectar, reunir", "bookQuote": "Peeta stays to gather roots and berries.", "practiceQuote": "Let's gather some wood."},
+  {"id": 2313, "chapter": "Chapter 23", "word": "bag", "pos": "Noun", "meaning": "A container used to carry things.", "es": "bolsa, bolso", "bookQuote": "Katniss packs food into a bag.", "practiceQuote": "I left my bag on the bus."},
+  {"id": 2314, "chapter": "Chapter 23", "word": "full", "pos": "Adjective", "meaning": "Having eaten enough; also containing as much as possible.", "es": "lleno", "bookQuote": "For once, Peeta and Katniss feel full.", "practiceQuote": "No dessert for me, I'm full."},
+  {"id": 2401, "chapter": "Chapter 24", "word": "quiet", "pos": "Adjective", "meaning": "Making very little noise.", "es": "silencioso, tranquilo", "bookQuote": "Katniss notices how quiet the woods are.", "practiceQuote": "The library is very quiet."},
+  {"id": 2402, "chapter": "Chapter 24", "word": "steal", "pos": "Verb", "meaning": "To take something that belongs to another person.", "es": "robar", "bookQuote": "Foxface used to steal small amounts of food.", "practiceQuote": "It's wrong to steal."},
+  {"id": 2403, "chapter": "Chapter 24", "word": "notice", "pos": "Verb", "meaning": "To see or become aware of something.", "es": "notar, darse cuenta", "bookQuote": "She took so little that nobody would notice.", "practiceQuote": "Did you notice her new haircut?"},
+  {"id": 2404, "chapter": "Chapter 24", "word": "pouch", "pos": "Noun", "meaning": "A small bag.", "es": "bolsita", "bookQuote": "Katniss keeps some of the berries in a pouch.", "practiceQuote": "He keeps coins in a leather pouch."},
+  {"id": 2405, "chapter": "Chapter 24", "word": "drain", "pos": "Verb", "meaning": "To remove the water from something; to disappear slowly.", "es": "drenar, vaciar", "bookQuote": "The Gamemakers drain the water to push the tributes to the lake.", "practiceQuote": "Drain the pasta before serving."},
+  {"id": 2406, "chapter": "Chapter 24", "word": "damp", "pos": "Adjective", "meaning": "Slightly wet.", "es": "húmedo", "bookQuote": "Katniss touches the bed of the stream and finds it is not even damp.", "practiceQuote": "My towel is still damp."},
+  {"id": 2407, "chapter": "Chapter 24", "word": "lake", "pos": "Noun", "meaning": "A large area of water surrounded by land.", "es": "lago", "bookQuote": "The tributes must go back to the lake for water.", "practiceQuote": "We swam in the lake."},
+  {"id": 2408, "chapter": "Chapter 24", "word": "silence", "pos": "Noun", "meaning": "The state of having no sound.", "es": "silencio", "bookQuote": "Katniss and Peeta walk to the lake in silence.", "practiceQuote": "We waited in silence."},
+  {"id": 2409, "chapter": "Chapter 24", "word": "sunlight", "pos": "Noun", "meaning": "The light that comes from the sun.", "es": "luz del sol", "bookQuote": "Katniss and Peeta enjoy the sunlight before the final fight.", "practiceQuote": "Plants need sunlight."},
+  {"id": 2410, "chapter": "Chapter 24", "word": "rustle", "pos": "Noun", "meaning": "A soft sound of leaves or paper moving.", "es": "susurro, crujido de hojas", "bookQuote": "They listen to the rustle of leaves.", "practiceQuote": "I heard the rustle of paper."},
+  {"id": 2411, "chapter": "Chapter 24", "word": "armor", "pos": "Noun", "meaning": "Special clothing that protects the body in a fight.", "es": "armadura", "bookQuote": "Cato is protected by body armor.", "practiceQuote": "The knight wore heavy armor."},
+  {"id": 2412, "chapter": "Chapter 24", "word": "chase", "pos": "Verb", "meaning": "To run after someone to catch them.", "es": "perseguir", "bookQuote": "Strange creatures chase Cato out of the woods.", "practiceQuote": "The dog likes to chase cats."},
+  {"id": 2413, "chapter": "Chapter 24", "word": "fish", "pos": "Noun", "meaning": "An animal that lives in water; also its meat.", "es": "pez, pescado", "bookQuote": "They eat fish while waiting for Cato.", "practiceQuote": "We had fried fish for lunch."},
+  {"id": 2414, "chapter": "Chapter 24", "word": "creature", "pos": "Noun", "meaning": "A living thing, especially an animal.", "es": "criatura", "bookQuote": "The creatures behind them are terrifying.", "practiceQuote": "The sea is full of strange creatures."},
+  {"id": 2501, "chapter": "Chapter 25", "word": "mutt", "pos": "Noun", "meaning": "A mixed-breed dog; in the story, a monster created by the Capitol.", "es": "mutante, chucho", "bookQuote": "The mutts surround the golden horn.", "practiceQuote": "Our dog is a friendly mutt."},
+  {"id": 2502, "chapter": "Chapter 25", "word": "claw", "pos": "Noun", "meaning": "A sharp, curved nail on an animal's foot.", "es": "garra", "bookQuote": "The animals scratch the metal with their claws.", "practiceQuote": "Cats have sharp claws."},
+  {"id": 2503, "chapter": "Chapter 25", "word": "fur", "pos": "Noun", "meaning": "The soft hair that covers an animal.", "es": "pelaje", "bookQuote": "Each mutt has fur of a different color.", "practiceQuote": "The rabbit has soft fur."},
+  {"id": 2504, "chapter": "Chapter 25", "word": "howl", "pos": "Verb", "meaning": "To make a long, loud cry like a wolf.", "es": "aullar", "bookQuote": "The mutts howl below them.", "practiceQuote": "The wolves howl at night."},
+  {"id": 2505, "chapter": "Chapter 25", "word": "bite", "pos": "Verb", "meaning": "To cut into something with your teeth.", "es": "morder", "bookQuote": "One of the mutts manages to bite Peeta.", "practiceQuote": "Does your dog bite?"},
+  {"id": 2506, "chapter": "Chapter 25", "word": "bleed", "pos": "Verb", "meaning": "To lose blood.", "es": "sangrar", "bookQuote": "Peeta's leg continues to bleed.", "practiceQuote": "My nose started to bleed."},
+  {"id": 2507, "chapter": "Chapter 25", "word": "grip", "pos": "Noun", "meaning": "A tight hold.", "es": "agarre", "bookQuote": "Cato catches Peeta in a strong grip.", "practiceQuote": "He has a firm grip."},
+  {"id": 2508, "chapter": "Chapter 25", "word": "tourniquet", "pos": "Noun", "meaning": "A tight band used to stop bleeding.", "es": "torniquete", "bookQuote": "Katniss makes a tourniquet for Peeta's leg.", "practiceQuote": "The paramedic applied a tourniquet."},
+  {"id": 2509, "chapter": "Chapter 25", "word": "freeze", "pos": "Verb", "meaning": "To become very cold or turn into ice.", "es": "congelarse", "bookQuote": "The two nearly freeze during the long night.", "practiceQuote": "Water freezes at zero degrees."},
+  {"id": 2510, "chapter": "Chapter 25", "word": "suffer", "pos": "Verb", "meaning": "To feel great pain.", "es": "sufrir", "bookQuote": "Cato continues to suffer for hours.", "practiceQuote": "Nobody should suffer like that."},
+  {"id": 2511, "chapter": "Chapter 25", "word": "shoot", "pos": "Verb", "meaning": "To fire a weapon.", "es": "disparar", "bookQuote": "Katniss shoots one last arrow to end Cato's pain.", "practiceQuote": "He learned to shoot with a camera and a bow."},
+  {"id": 2512, "chapter": "Chapter 25", "word": "leap", "pos": "Verb", "meaning": "To jump high or far.", "es": "saltar, brincar", "bookQuote": "A mutt tries to leap onto the horn.", "practiceQuote": "The frog can leap very far."},
+  {"id": 2513, "chapter": "Chapter 25", "word": "tail", "pos": "Noun", "meaning": "The back part of an animal; also the narrow end of something.", "es": "cola, extremo", "bookQuote": "Katniss reaches the tail, the narrow end, of the golden horn.", "practiceQuote": "The dog wagged its tail."},
+  {"id": 2514, "chapter": "Chapter 25", "word": "victor", "pos": "Noun", "meaning": "The winner of a fight or competition.", "es": "vencedor", "bookQuote": "In the end, both are declared victors.", "practiceQuote": "The victor received a gold medal."},
+  {"id": 2601, "chapter": "Chapter 26", "word": "hospital", "pos": "Noun", "meaning": "A place where sick or injured people receive care.", "es": "hospital", "bookQuote": "Katniss wakes in a room like a hospital.", "practiceQuote": "My sister works at a hospital."},
+  {"id": 2602, "chapter": "Chapter 26", "word": "ceiling", "pos": "Noun", "meaning": "The top surface inside a room.", "es": "techo (interior)", "bookQuote": "The ceiling gives off a soft light.", "practiceQuote": "The ceiling is painted white."},
+  {"id": 2603, "chapter": "Chapter 26", "word": "tray", "pos": "Noun", "meaning": "A flat object used to carry food.", "es": "bandeja, azafate", "bookQuote": "A tray of food appears for Katniss.", "practiceQuote": "She carried the drinks on a tray."},
+  {"id": 2604, "chapter": "Chapter 26", "word": "scar", "pos": "Noun", "meaning": "A mark left on the skin after a wound.", "es": "cicatriz", "bookQuote": "Many of Katniss's old scars have disappeared.", "practiceQuote": "He has a scar on his chin."},
+  {"id": 2605, "chapter": "Chapter 26", "word": "heart", "pos": "Noun", "meaning": "The organ that moves blood around your body.", "es": "corazón", "bookQuote": "Katniss worries that Peeta's heart has stopped.", "practiceQuote": "My heart was beating fast."},
+  {"id": 2606, "chapter": "Chapter 26", "word": "prep team", "pos": "Noun", "meaning": "The group that prepares someone's appearance.", "es": "equipo de preparación", "bookQuote": "Her prep team is happy to see her again.", "practiceQuote": "The actor's prep team arrived early."},
+  {"id": 2607, "chapter": "Chapter 26", "word": "scream", "pos": "Verb", "meaning": "To shout loudly because of fear or pain.", "es": "gritar", "bookQuote": "Katniss begins to scream when they are separated.", "practiceQuote": "I heard someone scream outside."},
+  {"id": 2608, "chapter": "Chapter 26", "word": "juice", "pos": "Noun", "meaning": "The liquid that comes from fruit.", "es": "jugo", "bookQuote": "Katniss washes the berry juice out of her mouth.", "practiceQuote": "I drink orange juice every morning."},
+  {"id": 2609, "chapter": "Chapter 26", "word": "warn", "pos": "Verb", "meaning": "To tell someone about a possible danger.", "es": "advertir", "bookQuote": "Haymitch warns Katniss that the Capitol is angry.", "practiceQuote": "I warned you about the dog."},
+  {"id": 2610, "chapter": "Chapter 26", "word": "bed", "pos": "Noun", "meaning": "A piece of furniture you sleep on.", "es": "cama", "bookQuote": "Katniss wakes up alone in a bed.", "practiceQuote": "I go to bed at ten."},
+  {"id": 2611, "chapter": "Chapter 26", "word": "doctor", "pos": "Noun", "meaning": "A person trained to treat sick people.", "es": "médico", "bookQuote": "Doctors work to save Peeta's life.", "practiceQuote": "You should see a doctor."},
+  {"id": 2612, "chapter": "Chapter 26", "word": "glass", "pos": "Noun", "meaning": "A hard, transparent material.", "es": "vidrio", "bookQuote": "Katniss throws herself against the glass.", "practiceQuote": "The glass broke into pieces."},
+  {"id": 2613, "chapter": "Chapter 26", "word": "ladder", "pos": "Noun", "meaning": "A set of steps used for climbing.", "es": "escalera (de mano)", "bookQuote": "The winners hold on to a ladder that lifts them up.", "practiceQuote": "I need a ladder to reach the roof."},
+  {"id": 2614, "chapter": "Chapter 26", "word": "trumpet", "pos": "Noun", "meaning": "A loud brass musical instrument.", "es": "trompeta", "bookQuote": "The sound of a trumpet marks the end of the Games.", "practiceQuote": "My cousin plays the trumpet."},
+  {"id": 2701, "chapter": "Chapter 27", "word": "mirror", "pos": "Noun", "meaning": "A glass surface in which you can see yourself.", "es": "espejo", "bookQuote": "Katniss looks at herself in the mirror.", "practiceQuote": "I looked in the mirror."},
+  {"id": 2702, "chapter": "Chapter 27", "word": "crown", "pos": "Noun", "meaning": "A circle of gold worn on the head by a king, queen, or winner.", "es": "corona", "bookQuote": "President Snow places a crown on her head.", "practiceQuote": "The queen wore a gold crown."},
+  {"id": 2703, "chapter": "Chapter 27", "word": "ceremony", "pos": "Noun", "meaning": "A formal event for an important occasion.", "es": "ceremonia", "bookQuote": "The victors attend a long ceremony.", "practiceQuote": "The graduation ceremony was beautiful."},
+  {"id": 2704, "chapter": "Chapter 27", "word": "homecoming", "pos": "Noun", "meaning": "The return to your home.", "es": "regreso a casa", "bookQuote": "Cameras are waiting for their homecoming.", "practiceQuote": "We prepared a party for his homecoming."},
+  {"id": 2705, "chapter": "Chapter 27", "word": "hollow", "pos": "Adjective", "meaning": "Without feeling; also empty inside.", "es": "vacío, hueco", "bookQuote": "Peeta's voice sounds hollow at the end.", "practiceQuote": "The tree trunk is hollow."},
+  {"id": 2706, "chapter": "Chapter 27", "word": "anthem", "pos": "Noun", "meaning": "An official song of a country.", "es": "himno", "bookQuote": "The anthem plays as the final show begins.", "practiceQuote": "We sing the national anthem at school."},
+  {"id": 2707, "chapter": "Chapter 27", "word": "stage", "pos": "Noun", "meaning": "The raised area where performers stand.", "es": "escenario", "bookQuote": "Katniss walks onto the stage to meet Peeta.", "practiceQuote": "The actors are on the stage."},
+  {"id": 2708, "chapter": "Chapter 27", "word": "president", "pos": "Noun", "meaning": "The leader of a country.", "es": "presidente", "bookQuote": "President Snow attends the ceremony.", "practiceQuote": "The president gave a speech."},
+  {"id": 2709, "chapter": "Chapter 27", "word": "replay", "pos": "Verb", "meaning": "To show something again.", "es": "repetir (un video)", "bookQuote": "The screens replay the events of the Games.", "practiceQuote": "Can you replay that scene?"},
+  {"id": 2710, "chapter": "Chapter 27", "word": "couch", "pos": "Noun", "meaning": "A long, soft seat for two or more people.", "es": "sofá", "bookQuote": "Katniss and Peeta sit close together on a couch.", "practiceQuote": "The cat is sleeping on the couch."},
+  {"id": 2711, "chapter": "Chapter 27", "word": "platform", "pos": "Noun", "meaning": "The area beside a railway track.", "es": "andén", "bookQuote": "Cameras fill the platform at home.", "practiceQuote": "The train leaves from platform two."},
+  {"id": 2712, "chapter": "Chapter 27", "word": "danger", "pos": "Noun", "meaning": "The possibility of harm.", "es": "peligro", "bookQuote": "Katniss understands that she is still in danger.", "practiceQuote": "The sign warns of danger."},
+  {"id": 2713, "chapter": "Chapter 27", "word": "rose", "pos": "Noun", "meaning": "A flower with a sweet smell and thorns.", "es": "rosa", "bookQuote": "Vases of roses decorate the room for the last interview.", "practiceQuote": "He gave her a red rose."},
+  {"id": 2714, "chapter": "Chapter 27", "word": "nod", "pos": "Verb", "meaning": "To move your head up and down to say yes.", "es": "asentir", "bookQuote": "Katniss can only nod when she understands the warning.", "practiceQuote": "Students nod when they agree."}
+];
+DEFAULT_WORDS.forEach(w => { w.es = OLD_ES[w.id]; w.extra = NOT_IN_TEXT.has(w.id); });
+DEFAULT_WORDS.push(...MORE_WORDS);
+const chapterNumber = w => parseInt(String(w.chapter).replace(/\D/g, ""), 10) || 0;
+function sortWords(list) {
+  return list.sort((a, b) => chapterNumber(a) - chapterNumber(b) || Number(!!a.extra) - Number(!!b.extra) || a.id - b.id);
+}
+sortWords(DEFAULT_WORDS);
+
+// Always show the latest built-in list, and keep any words the user imported
+function mergeWords(saved) {
+  const ids = new Set(DEFAULT_WORDS.map(w => w.id));
+  return sortWords([...DEFAULT_WORDS, ...saved.filter(w => !ids.has(w.id))]);
+}
+
+let state = loadState();
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (saved && Array.isArray(saved.words)) {
+      return {
+        words: mergeWords(saved.words),
+        masteredIds: Array.isArray(saved.masteredIds) ? saved.masteredIds : [],
+        mode: saved.mode === "flashcards" ? "flashcards" : "list",
+        hideMeanings: Boolean(saved.hideMeanings),
+        flashIndex: Number.isInteger(saved.flashIndex) ? saved.flashIndex : 0,
+        flashShowBack: Boolean(saved.flashShowBack)
+      };
+    }
+  } catch (e) {}
+  return {
+    words: DEFAULT_WORDS,
+    masteredIds: [],
+    mode: "list",
+    hideMeanings: false,
+    flashIndex: 0,
+    flashShowBack: false
+  };
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function initChapterFilter() {
+  const select = document.getElementById("chapterFilter");
+  const chapters = [...new Set(state.words.map(w => w.chapter))];
+  chapters.forEach(ch => {
+    const opt = document.createElement("option");
+    opt.value = ch;
+    opt.textContent = ch;
+    select.appendChild(opt);
+  });
+}
+
+function getFilteredWords() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const ch = document.getElementById("chapterFilter").value;
+  const pos = document.getElementById("posFilter").value;
+  const status = document.getElementById("statusFilter").value;
+
+  return state.words.filter(item => {
+    if (ch !== "ALL" && item.chapter !== ch) return false;
+    if (pos !== "ALL" && item.pos !== pos) return false;
+    const isMastered = state.masteredIds.includes(item.id);
+    if (status === "MASTERED" && !isMastered) return false;
+    if (status === "UNMASTERED" && isMastered) return false;
+    if (q) {
+      const hay = `${item.word} ${item.es || ""} ${item.meaning} ${item.bookQuote} ${item.practiceQuote} ${item.chapter}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function toggleMastered(id) {
+  const idx = state.masteredIds.indexOf(id);
+  if (idx >= 0) {
+    state.masteredIds.splice(idx, 1);
+  } else {
+    state.masteredIds.push(id);
+  }
+  saveState();
+  render();
+}
+
+function toggleHideMeanings() {
+  state.hideMeanings = !state.hideMeanings;
+  const btn = document.getElementById("hideMeaningsBtn");
+  btn.textContent = state.hideMeanings ? "Show Meanings" : "Hide Meanings";
+  btn.classList.toggle("active", state.hideMeanings);
+  saveState();
+  render();
+}
+
+function setMode(mode) {
+  state.mode = mode;
+  state.flashIndex = 0;
+  state.flashShowBack = false;
+  document.getElementById("modeListBtn").classList.toggle("active", mode === "list");
+  document.getElementById("modeFlashBtn").classList.toggle("active", mode === "flashcards");
+  saveState();
+  render();
+}
+
+function resetFilters() {
+  document.getElementById("searchInput").value = "";
+  document.getElementById("chapterFilter").value = "ALL";
+  document.getElementById("posFilter").value = "ALL";
+  document.getElementById("statusFilter").value = "ALL";
+  state.flashIndex = 0;
+  render();
+}
+
+function escapeHTML(str) {
+  return String(str)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function render() {
+  const filtered = getFilteredWords();
+  const total = state.words.length;
+  const masteredCount = state.masteredIds.length;
+  document.getElementById("statsText").textContent =
+    `Showing ${filtered.length} of ${total} B1 items · Mastered: ${masteredCount}/${total}`;
+
+  const container = document.getElementById("appContainer");
+
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="card"><p style="margin:0;">No vocabulary items match your current filters.</p></div>`;
+    return;
+  }
+
+  if (state.mode === "flashcards") {
+    if (state.flashIndex >= filtered.length) state.flashIndex = 0;
+    const item = filtered[state.flashIndex];
+    const isMastered = state.masteredIds.includes(item.id);
+    container.innerHTML = `
+      <div class="flashcard-wrap">
+        <div class="flashcard">
+          <div class="card-top">
+            <div>
+              <h2 class="word" style="font-size:1.7rem;">${escapeHTML(item.word)}</h2>
+              <div style="color:var(--muted); font-size:0.88rem; margin-top:4px;">
+                Card ${state.flashIndex + 1} of ${filtered.length}
+              </div>
+            </div>
+            <div class="badges">
+              <span class="badge badge-ch">${escapeHTML(item.chapter)}</span>
+              <span class="badge badge-pos">${escapeHTML(item.pos)}</span>
+              ${item.extra ? `<span class="badge badge-extra">Extra</span>` : ""}
+              ${isMastered ? `<span class="badge badge-mastered">Mastered</span>` : ""}
+            </div>
+          </div>
+
+          <div class="quote-box" style="margin-top:18px;">
+            <span class="quote-label">Story Sentence</span>
+            “${escapeHTML(item.bookQuote)}”
+          </div>
+
+          ${state.flashShowBack ? `
+            <p class="meaning" style="margin-top:16px;"><strong>Meaning:</strong> ${escapeHTML(item.meaning)}</p>
+            ${item.es ? `<p class="spanish"><strong>Español:</strong> ${escapeHTML(item.es)}</p>` : ""}
+            <div class="practice-box" style="margin-top:12px;">
+              <span class="quote-label">Practice Sentence</span>
+              “${escapeHTML(item.practiceQuote)}”
+            </div>
+          ` : `
+            <p style="color:var(--muted); font-size:0.9rem; margin-top:16px;">
+              Reveal the card to check the meaning and practice sentence.
+            </p>
+          `}
+
+          <div class="card-footer" style="margin-top:18px;">
+            <button class="primary" onclick="toggleFlashBack()">
+              ${state.flashShowBack ? "Hide Answer" : "Show Answer"}
+            </button>
+            <button onclick="toggleMastered(${item.id})">
+              ${isMastered ? "Unmark Mastered" : "Mark as Mastered"}
+            </button>
+          </div>
+        </div>
+
+        <div class="flashcard-nav">
+          <button onclick="prevFlash(${filtered.length})">← Previous</button>
+          <button onclick="nextFlash(${filtered.length})">Next →</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const blurClass = state.hideMeanings ? "hidden-text" : "";
+  container.innerHTML = `
+    <div class="grid">
+      ${filtered.map(item => {
+        const isMastered = state.masteredIds.includes(item.id);
+        return `
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <h2 class="word">${escapeHTML(item.word)}</h2>
+                <div class="badges">
+                  <span class="badge badge-ch">${escapeHTML(item.chapter)}</span>
+                  <span class="badge badge-pos">${escapeHTML(item.pos)}</span>
+                  ${item.extra ? `<span class="badge badge-extra" title="This word is not in the text of this chapter">Extra</span>` : ""}
+                  ${isMastered ? `<span class="badge badge-mastered">Mastered</span>` : ""}
+                </div>
+              </div>
+              <p class="meaning ${blurClass}" style="margin-top:10px;" onclick="this.classList.toggle('revealed')">
+                ${escapeHTML(item.meaning)}
+              </p>
+              ${item.es ? `<p class="spanish ${blurClass}" onclick="this.classList.toggle('revealed')">🇪🇸 ${escapeHTML(item.es)}</p>` : ""}
+              <div class="quote-box" style="margin-top:12px;">
+                <span class="quote-label">Story Sentence</span>
+                “${escapeHTML(item.bookQuote)}”
+              </div>
+              <div class="practice-box" style="margin-top:10px;">
+                <span class="quote-label">Practice Sentence</span>
+                <span class="${blurClass}" onclick="this.classList.toggle('revealed')">“${escapeHTML(item.practiceQuote)}”</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <button onclick="toggleMastered(${item.id})">
+                ${isMastered ? "✓ Mastered" : "Mark Mastered"}
+              </button>
+                          </div>
+          </article>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+
+function toggleFlashBack() {
+  state.flashShowBack = !state.flashShowBack;
+  saveState();
+  render();
+}
+
+function prevFlash(len) {
+  state.flashIndex = (state.flashIndex - 1 + len) % len;
+  state.flashShowBack = false;
+  saveState();
+  render();
+}
+
+function nextFlash(len) {
+  state.flashIndex = (state.flashIndex + 1) % len;
+  state.flashShowBack = false;
+  saveState();
+  render();
+}
+
+function openBackupModal() {
+  document.getElementById("backupModal").classList.add("open");
+  document.getElementById("backupMsg").textContent = "";
+  exportCurrentJSON();
+}
+
+function closeBackupModal() {
+  document.getElementById("backupModal").classList.remove("open");
+}
+
+function getBackupPayload() {
+  return {
+    app: "LexiBook",
+    source: "The Hunger Games (Chapters 1-27, B1)",
+    exportedAt: new Date().toISOString(),
+    masteredIds: state.masteredIds,
+    words: state.words
+  };
+}
+
+function exportCurrentJSON() {
+  const box = document.getElementById("jsonBox");
+  box.value = JSON.stringify(getBackupPayload(), null, 2);
+  box.select();
+  navigator.clipboard?.writeText(box.value).catch(() => {});
+  document.getElementById("backupMsg").textContent = "JSON ready (copied to clipboard if permitted).";
+}
+
+function downloadJSON() {
+  const blob = new Blob([JSON.stringify(getBackupPayload(), null, 2)], { type: "application/json" });
+  triggerDownload(blob, "lexibook-hunger-games-b1.json");
+}
+
+function downloadCSV() {
+  const headers = ["id", "chapter", "word", "pos", "meaning", "spanish", "bookQuote", "practiceQuote", "mastered"];
+  const rows = state.words.map(w => [
+    w.id,
+    w.chapter,
+    w.word,
+    w.pos,
+    w.meaning,
+    w.es || "",
+    w.bookQuote,
+    w.practiceQuote,
+    state.masteredIds.includes(w.id) ? "yes" : "no"
+  ].map(val => `"${String(val).replaceAll('"', '""')}"`).join(","));
+  const csv = [headers.join(","), ...rows].join("\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  triggerDownload(blob, "lexibook-hunger-games-b1.csv");
+}
+
+function triggerDownload(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importJSON() {
+  try {
+    const raw = document.getElementById("jsonBox").value.trim();
+    const parsed = JSON.parse(raw);
+    const words = Array.isArray(parsed) ? parsed : parsed.words;
+    if (!Array.isArray(words) || words.length === 0) {
+      throw new Error("Invalid words array.");
+    }
+    state.words = mergeWords(words);
+    if (!Array.isArray(parsed) && Array.isArray(parsed.masteredIds)) {
+      state.masteredIds = parsed.masteredIds;
+    }
+    saveState();
+    document.getElementById("chapterFilter").innerHTML = `<option value="ALL">All Chapters (Ch. 1–27)</option>`;
+    initChapterFilter();
+    render();
+    document.getElementById("backupMsg").textContent = `Imported ${words.length} vocabulary items.`;
+  } catch (err) {
+    document.getElementById("backupMsg").textContent = `Import error: ${err.message}`;
+  }
+}
+
+initChapterFilter();
+if (state.hideMeanings) {
+  const btn = document.getElementById("hideMeaningsBtn");
+  btn.textContent = "Show Meanings";
+  btn.classList.add("active");
+}
+render();
+</script>
+</body>
+</html>
